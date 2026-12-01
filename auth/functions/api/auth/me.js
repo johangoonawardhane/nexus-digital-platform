@@ -3,7 +3,7 @@ async function sha256(value) {
   const hash = await crypto.subtle.digest("SHA-256", data);
 
   return Array.from(new Uint8Array(hash), byte =>
-    byte.toString(2).padStart(2, "0")
+    byte.toString(16).padStart(2, "0")
   ).join("");
 }
 
@@ -25,7 +25,10 @@ export async function onRequestGet({ request, env }) {
     if (!sessionToken) {
       return Response.json(
         { authenticated: false },
-        { status: 401, headers: { "Cache-Control": "no-store" } }
+        {
+          status: 401,
+          headers: { "Cache-Control": "no-store" }
+        }
       );
     }
 
@@ -40,9 +43,10 @@ export async function onRequestGet({ request, env }) {
         users.avatar_url,
         sessions.expires_at
       FROM sessions
-      INNER JOIN users ON users.id = sessions.user_id
+      INNER JOIN users
+        ON users.id = sessions.user_id
       WHERE sessions.token_hash = ?
-      AND sessions.expires_at > ?`
+        AND sessions.expires_at > ?`
     )
       .bind(tokenHash, now)
       .first();
@@ -50,7 +54,10 @@ export async function onRequestGet({ request, env }) {
     if (!user) {
       return Response.json(
         { authenticated: false },
-        { status: 401, headers: { "Cache-Control": "no-store" } }
+        {
+          status: 401,
+          headers: { "Cache-Control": "no-store" }
+        }
       );
     }
 
@@ -65,13 +72,18 @@ export async function onRequestGet({ request, env }) {
         },
         expiresAt: user.expires_at
       },
-      { headers: { "Cache-Control": "no-store" } }
+      {
+        headers: { "Cache-Control": "no-store" }
+      }
     );
 
   } catch (error) {
     return Response.json(
       { error: "Unable to check your NEXUS account." },
-      { status: 500, headers: { "Cache-Control": "no-store" } }
+      {
+        status: 500,
+        headers: { "Cache-Control": "no-store" }
+      }
     );
   }
 }
