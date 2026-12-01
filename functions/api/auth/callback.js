@@ -14,15 +14,6 @@ function getCookie(request, name) {
   return item ? item.slice(name.length + 1) : null;
 }
 
-function randomString(length = 32) {
-  const bytes = new Uint8Array(length);
-  crypto.getRandomValues(bytes);
-
-  return Array.from(bytes, byte =>
-    byte.toString(16).padStart(2, "0")
-  ).join("");
-}
-
 async function sha256(value) {
   const data = new TextEncoder().encode(value);
   const hash = await crypto.subtle.digest("SHA-256", data);
@@ -78,14 +69,17 @@ async function encryptToken(token, secret) {
   return base64(combined);
 }
 
-function errorResponse(message, status = 400) {
-  return new Response(message, {
-    status,
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "no-store"
+function jsonError(message, status = 400) {
+  return Response.json(
+    {
+      success: false,
+      error: message
+    },
+    {
+      status,
+      headers: { "Cache-Control": "no-store" }
     }
-  });
+  );
 }
 
 export async function onRequestGet(context) {
@@ -96,8 +90,16 @@ export async function onRequestGet(context) {
 
     // Handle a user cancelling GitHub authorization.
     if (url.searchParams.has("error")) {
-      return errorResponse(
-        "GitHub authorization was cancelled. You can return to NEXUS and try again."
+      return Response.json(
+        {
+          success: false,
+          stage: "github_authorization",
+          error: "authorization_cancelled"
+        },
+        {
+          status: 400,
+          headers: { "Cache-Control": "no-store" }
+        }
       );
     }
 
@@ -106,27 +108,28 @@ export async function onRequestGet(context) {
     const oauthCookie = getCookie(request, "nexus_oauth");
 
     if (!code || !state || !oauthCookie) {
-      return errorResponse(
-        "The GitHub login response was incomplete. Please try again."
+      return jsonError(
+        "Login information is missing. Please start GitHub login again."
       );
     }
 
-    // Recover the state and PKCE verifier from the secure cookie.
+    // Recover the original state and PKCE verifier.
     const separator = oauthCookie.indexOf(".");
 
     if (separator === -1) {
-      return errorResponse("Invalid login security information.");
+      return jsonError("Invalid login security information.");
     }
 
     const cookieState = oauthCookie.slice(0, separator);
     const verifier = oauthCookie.slice(separator + 1);
 
     if (cookieState !== state || !verifier) {
-      return errorResponse("Login security verification failed.");
+      return jsonError("Login security verification failed.");
     }
 
-    // Verify that the state exists and has not expired.
+    // Check the saved login state in D1.
     const stateHash = await sha256(state);
+
     const savedState = await env.DB.prepare(
       `SELECT state_hash, expires_at
        FROM oauth_states
@@ -137,9 +140,9 @@ export async function onRequestGet(context) {
 
     if (
       !savedState ||
-      savedState.expires_at < Math.floor(Date.now() / 1000)
+      savedState.expires_at <= Math.floor(Date.now() / 1000)
     ) {
-      return errorResponse(
+      return jsonError(
         "Your login session expired. Please start again."
       );
     }
@@ -151,15 +154,19 @@ export async function onRequestGet(context) {
       .bind(stateHash)
       .run();
 
+    // Check required Cloudflare secrets.
     if (
       !env.GITHUB_CLIENT_ID ||
       !env.GITHUB_CLIENT_SECRET ||
       !env.TOKEN_ENCRYPTION_KEY
     ) {
-      throw new Error("Authentication configuration is incomplete.");
+      return jsonError(
+        "NEXUS authentication is not fully configured.",
+        500
+      );
     }
 
-    // Exchange the authorization code with GitHub.
+    // Exchange the temporary GitHub authorization code.
     const tokenResponse = await fetch(
       "https://github.com/login/oauth/access_token",
       {
@@ -178,20 +185,44 @@ export async function onRequestGet(context) {
       }
     );
 
-    const tokenData = await tokenResponse.json();
+    // Read the response without exposing any returned token.
+    const responseText = await tokenResponse.text();
+
+    let tokenData;
+
+    try {
+      tokenData = JSON.parse(responseText);
+    } catch {
+      tokenData = {};
+    }
 
     if (
       !tokenResponse.ok ||
       tokenData.error ||
       !tokenData.access_token
     ) {
-      return errorResponse(
-        "GitHub could not complete authorization. Please try again.",
-        401
+      return Response.json(
+        {
+          success: false,
+          stage: "github_token_exchange",
+          githubError:
+            typeof tokenData.error === "string"
+              ? tokenData.error
+              : "missing_access_token",
+          description:
+            typeof tokenData.error_description === "string"
+              ? tokenData.error_description.slice(0, 200)
+              : "GitHub did not return a valid access token.",
+          httpStatus: tokenResponse.status
+        },
+        {
+          status: 502,
+          headers: { "Cache-Control": "no-store" }
+        }
       );
     }
 
-    // Retrieve the authenticated GitHub user's profile.
+    // Retrieve the authenticated GitHub account.
     const profileResponse = await fetch(
       "https://api.github.com/user",
       {
@@ -205,7 +236,10 @@ export async function onRequestGet(context) {
     );
 
     if (!profileResponse.ok) {
-      throw new Error("Unable to retrieve GitHub profile.");
+      return jsonError(
+        "GitHub supplied a token, but NEXUS could not retrieve your account profile.",
+        502
+      );
     }
 
     const profile = await profileResponse.json();
@@ -214,10 +248,13 @@ export async function onRequestGet(context) {
       !Number.isSafeInteger(profile.id) ||
       !profile.login
     ) {
-      throw new Error("Invalid GitHub profile.");
+      return jsonError(
+        "GitHub returned an invalid account profile.",
+        502
+      );
     }
 
-    // Create or update the NEXUS user.
+    // Create or update the NEXUS account.
     const userId = crypto.randomUUID();
 
     const user = await env.DB.prepare(
@@ -245,16 +282,17 @@ export async function onRequestGet(context) {
       )
       .first();
 
-    if (!user?.id) {
-      throw new Error("Unable to create NEXUS account.");
+    if (!user || !user.id) {
+      throw new Error("NEXUS account creation failed.");
     }
 
-    // Encrypt GitHub tokens before storing them.
+    // Encrypt the GitHub access token.
     const encryptedAccessToken = await encryptToken(
       tokenData.access_token,
       env.TOKEN_ENCRYPTION_KEY
     );
 
+    // Encrypt the refresh token when GitHub supplies one.
     const encryptedRefreshToken = tokenData.refresh_token
       ? await encryptToken(
           tokenData.refresh_token,
@@ -264,18 +302,17 @@ export async function onRequestGet(context) {
 
     const now = Math.floor(Date.now() / 1000);
 
-    const accessExpiresAt = Number.isFinite(
-      Number(tokenData.expires_in)
-    )
-      ? now + Number(tokenData.expires_in)
-      : null;
+    const accessExpiresAt =
+      Number.isFinite(Number(tokenData.expires_in))
+        ? now + Number(tokenData.expires_in)
+        : null;
 
-    const refreshExpiresAt = Number.isFinite(
-      Number(tokenData.refresh_token_expires_in)
-    )
-      ? now + Number(tokenData.refresh_token_expires_in)
-      : null;
+    const refreshExpiresAt =
+      Number.isFinite(Number(tokenData.refresh_token_expires_in))
+        ? now + Number(tokenData.refresh_token_expires_in)
+        : null;
 
+    // Store encrypted GitHub credentials in D1.
     await env.DB.prepare(
       `INSERT INTO github_connections (
         user_id,
@@ -301,16 +338,32 @@ export async function onRequestGet(context) {
       )
       .run();
 
-    // Create a random NEXUS browser session.
-    const sessionToken = randomString(32);
+    // Create a secure NEXUS login session.
+    const sessionBytes = crypto.getRandomValues(
+      new Uint8Array(32)
+    );
+
+    const sessionToken = base64(sessionBytes)
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
+
     const sessionHash = await sha256(sessionToken);
     const sessionExpiresAt = now + SESSION_DURATION;
 
     await env.DB.prepare(
-      `INSERT INTO sessions (token_hash, user_id, expires_at)
-       VALUES (?, ?, ?)`
+      `INSERT INTO sessions (
+        token_hash,
+        user_id,
+        expires_at
+      )
+      VALUES (?, ?, ?)`
     )
-      .bind(sessionHash, user.id, sessionExpiresAt)
+      .bind(
+        sessionHash,
+        user.id,
+        sessionExpiresAt
+      )
       .run();
 
     // Return the user to NEXUS with a secure session cookie.
@@ -335,9 +388,9 @@ export async function onRequestGet(context) {
     });
 
   } catch (error) {
-    // Keep private credentials and internal error details out of responses.
-    return errorResponse(
-      "NEXUS could not complete GitHub login. Please try again.",
+    // Never return private credentials or internal error details.
+    return jsonError(
+      "NEXUS encountered an internal error while completing login.",
       500
     );
   }
