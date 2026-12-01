@@ -3,347 +3,379 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
 <title>NEXUS — Website Studio</title>
 <style>
-:root{
---bg:#080b18;--panel:#10162a;--panel2:#151d35;
---line:rgba(160,180,255,.13);--text:#f4f5ff;
---muted:#929bb8;--purple:#9270ff;--cyan:#54d9ef;
---pink:#ed83df;--green:#55dfa5;--red:#ff8298;
+:root {
+  --bg:#080b18;
+  --panel:#11172b;
+  --panel2:#171f38;
+  --line:rgba(165,181,255,.14);
+  --text:#f4f5ff;
+  --muted:#9ba6c2;
+  --purple:#9675ff;
+  --cyan:#55dced;
+  --green:#55dfa5;
+  --red:#ff8298;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 80% 0%,#33266a35,transparent 40%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,Arial,sans-serif;
+}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
+a{color:inherit}
 .hidden{display:none!important}
 .app{min-height:100vh;display:flex}
-.sidebar{width:245px;flex-shrink:0;background:#0b1020;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 35px}
-.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#080b18;font-weight:900;font-size:20px;box-shadow:0 0 25px #8e70ff55}
-.brand-name{font-size:19px;font-weight:850;letter-spacing:2px}
+.sidebar{
+  width:245px;
+  flex-shrink:0;
+  background:#0b1020;
+  border-right:1px solid var(--line);
+  padding:25px 17px;
+  display:flex;
+  flex-direction:column;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 36px}
+.brand-mark{
+  height:38px;width:38px;border-radius:12px;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+  color:#080b18;display:grid;place-items:center;
+  font-size:21px;font-weight:900;
+  box-shadow:0 0 25px #8e70ff55;
+}
+.brand-name{font-size:19px;font-weight:900;letter-spacing:2px}
 .brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px}
-.nav-label{font-size:10px;letter-spacing:1.8px;color:#69748f;padding:0 11px;margin:10px 0}
-.nav-btn{width:100%;border:0;background:transparent;color:#aab3cc;padding:13px 12px;border-radius:10px;text-align:left;display:flex;align-items:center;gap:12px;margin:3px 0;font-size:13px}
+.nav-label{font-size:10px;letter-spacing:2px;color:#707b98;padding:0 11px;margin:10px 0}
+.nav-btn{
+  width:100%;border:0;background:transparent;color:#aab3cc;
+  padding:13px 12px;border-radius:10px;text-align:left;
+  display:flex;gap:12px;margin:3px 0;font-size:13px;
+}
 .nav-btn:hover,.nav-btn.active{background:#1a2140;color:white}
 .nav-btn.active{box-shadow:inset 3px 0 var(--purple)}
-.nav-icon{width:19px;text-align:center;font-size:16px}
-.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:17px}
-.connection-small{padding:12px;background:#111a2d;border:1px solid var(--line);border-radius:12px;margin:10px 3px}
-.connection-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7d87a3;margin-right:7px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:18px}
+.connection-small{
+  padding:12px;background:#111a2d;border:1px solid var(--line);
+  border-radius:12px;margin:10px 3px;
+}
+.connection-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#77819c;margin-right:7px}
 .connection-text{font-size:11px;color:var(--muted)}
 .main{flex:1;min-width:0}
-.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#0a0f20cc}
-.crumb{font-size:12px;color:var(--muted)}
-.crumb strong{color:white;font-weight:650}
-.top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.page{max-width:1450px;margin:auto;padding:38px 42px 65px}
-.eyebrow{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--cyan);font-weight:750}
-h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.8px;margin:12px 0 10px}
-h2{font-size:21px;margin:0 0 9px}
-h3{font-size:15px;margin:0 0 8px}
-.sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:700px}
-.btn{border:1px solid var(--line);background:#171f38;color:white;padding:11px 16px;border-radius:9px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.btn:hover{background:#222c4c;border-color:#8270df}
-.btn.primary{border:0;background:linear-gradient(110deg,#8c69ff,#5b9bff);box-shadow:0 7px 25px #765aff30}
-.btn.primary:hover{filter:brightness(1.12)}
-.btn.ghost{background:transparent}
-.btn.danger{color:#ff9baf}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.hero{border:1px solid #8770ff38;border-radius:20px;padding:34px;background:radial-gradient(ellipse at 80% 0%,#6046b733,transparent 48%),linear-gradient(135deg,#151b36,#10182b);position:relative;overflow:hidden}
-.hero-content{position:relative;z-index:1;max-width:650px}
-.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08}
-.gradient-text{background:linear-gradient(90deg,#b9a3ff,#68dff2);color:transparent;background-clip:text}
-.hero-actions{display:flex;gap:10px;margin-top:25px;flex-wrap:wrap}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:34px 0 15px;gap:15px}
-.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}
-.project-card{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:17px;transition:.2s;min-width:0}
-.project-card:hover{border-color:#8c72e7;transform:translateY(-2px)}
-.project-thumb{height:125px;border-radius:10px;background:radial-gradient(circle at 70% 20%,#7964d9,#25224f 48%,#121a31);display:grid;place-items:center;font-size:32px;margin-bottom:15px}
-.project-card p{font-size:11px;color:var(--muted);margin:7px 0 14px}
-.project-actions{display:flex;gap:8px;flex-wrap:wrap}
-.project-actions .btn{flex:1}
-.empty{border:1px dashed #394361;border-radius:15px;padding:45px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
-.empty-icon{font-size:35px;margin-bottom:12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:23px}
-.form-wrap{max-width:760px;margin:20px auto}
-.field{margin:18px 0}
-.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px;color:#dce2f7}
-.field input,.field textarea{width:100%;background:#090f20;border:1px solid #303a59;border-radius:9px;padding:13px;color:white}
-.field small{display:block;color:var(--muted);font-size:11px;line-height:1.6;margin-top:7px}
-.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.choice{border:1px solid var(--line);border-radius:12px;padding:17px;background:#111a2e;text-align:left;color:white}
-.choice:hover{border-color:var(--purple);background:#1a2140}
-.choice strong{display:block;margin:8px 0 5px}
-.choice span{font-size:11px;color:var(--muted);line-height:1.5}
-.workspace-page{padding:20px 24px 100px;max-width:none}
-.workspace-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
-.workspace-title{font-size:19px;font-weight:750}
-.workspace-layout{display:grid;grid-template-columns:minmax(340px,1fr) minmax(340px,1fr);gap:14px;min-height:calc(100vh - 190px)}
-.work-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-height:520px}
-.work-panel-head{height:49px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:12px;font-weight:750}
-.work-panel-head span:last-child{font-size:10px;color:var(--muted);font-weight:500}
-#codeEditor{width:100%;flex:1;min-height:450px;resize:vertical;border:0;background:#090e1c;color:#dce7ff;padding:18px;font:12px/1.7 Consolas,Monaco,monospace;tab-size:2;outline:none}
-#preview{width:100%;flex:1;min-height:450px;background:white;border:0}
-.editor-tools{padding:10px 13px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
-.bottom-bar{position:fixed;bottom:0;left:245px;right:0;background:#0c1224f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:13px 25px;display:flex;align-items:center;justify-content:space-between;z-index:5;gap:12px}
-.bottom-note{font-size:11px;color:var(--muted)}
-.modal-backdrop{position:fixed;inset:0;background:#030611c9;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;z-index:20}
-.modal{width:min(560px,100%);background:#111a30;border:1px solid #48527b;border-radius:18px;padding:25px;box-shadow:0 25px 90px #0009}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:15px}
-.close{background:transparent;border:0;color:#aeb8d2;font-size:23px}
-.ai-links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-.ai-link{display:block;text-decoration:none;color:white;text-align:center;padding:17px 8px;border-radius:12px;background:#1b2440;border:1px solid var(--line);font-size:12px;font-weight:750}
-.ai-link:hover{border-color:var(--cyan)}
-.ai-link span{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:6px}
-.notice{border:1px solid #5d528e;background:#292044;border-radius:10px;padding:13px;color:#dcd3ff;font-size:11px;line-height:1.7;margin:14px 0}
-.notice.warn{border-color:#8a6940;background:#302719;color:#f6d8a2}
-.notice.success{border-color:#2c8765;background:#102a27;color:#b4f5d9}
-.status{padding:16px;border-radius:12px;background:#0c1425;border:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--muted);margin:15px 0}
-.status.good{border-color:#2c8765;color:#a7f1d1}
-.status.bad{border-color:#a64b60;color:#ffb5c2}
-.status.wait{border-color:#8a6940;color:#f6d8a2}
-.status-head{display:flex;align-items:center;gap:10px;font-weight:800;color:white;margin-bottom:8px}
-.status-light{width:11px;height:11px;border-radius:50%;background:#7d87a3;flex-shrink:0}
-.status-light.running{background:#f5c45e;box-shadow:0 0 0 5px #f5c45e22;animation:pulse 1.3s infinite}
-.status-light.done{background:var(--green);box-shadow:0 0 0 5px #55dfa522}
-.status-light.failed{background:var(--red)}
-@keyframes pulse{50%{opacity:.35}}
-.progress-track{height:7px;background:#252d46;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:20px;transition:width .5s}
-.published{text-align:left;max-width:800px;margin:35px auto}
-.published-top{text-align:center;padding:25px 0}
-.success-mark{width:75px;height:75px;border-radius:50%;background:#143e35;color:var(--green);display:grid;place-items:center;font-size:38px;margin:0 auto 25px;border:1px solid #398e70}
-.url-box{padding:13px;background:#0a1020;border:1px solid var(--line);border-radius:9px;word-break:break-all;font-size:12px;color:var(--cyan);margin:14px 0}
-.deploy-steps{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:15px}
-.deploy-step{background:#111a2e;border:1px solid var(--line);border-radius:13px;padding:17px}
-.deploy-step p{font-size:11px;line-height:1.7;color:var(--muted)}
-.step-number{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#292044;color:#c8b7ff;font-weight:800;margin-bottom:10px}
-.link-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-.link-row a{flex:1}
-.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.muted{color:var(--muted)}
-.small{font-size:11px}
-hr{border:0;border-top:1px solid var(--line);margin:22px 0}
-@media(max-width:900px){
-.sidebar{width:70px;padding:18px 9px}
-.brand{padding:4px 7px 30px}.brand-name,.brand-sub,.nav-label,.nav-btn .nav-text,.connection-small{display:none}
-.nav-btn{justify-content:center;padding:13px 5px}
-.bottom-bar{left:70px}
-.workspace-layout{grid-template-columns:1fr}
-.work-panel{min-height:440px}
+.topbar{
+  min-height:70px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding:13px 30px;background:#0a0f20dd;
 }
-@media(max-width:600px){
-.topbar{padding:0 15px}.page{padding:25px 16px}
-.workspace-page{padding:15px 10px 115px}
-.bottom-bar{left:70px;padding:10px;align-items:flex-start;flex-direction:column}
-.bottom-note{display:none}
-.choice-grid,.settings-grid,.deploy-steps{grid-template-columns:1fr}
-.ai-links{grid-template-columns:1fr}
-.workspace-head{align-items:flex-start;flex-direction:column}
+.crumb{font-size:12px;color:var(--muted)}
+.crumb strong{color:white}
+.account{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.avatar{width:32px;height:32px;border-radius:50%;background:#293452;object-fit:cover}
+.account-name{font-size:12px;font-weight:700}
+.page{max-width:1500px;margin:auto;padding:37px 42px 65px}
+.hero{
+  border:1px solid #8770ff42;border-radius:20px;padding:38px;
+  background:
+    radial-gradient(ellipse at 85% 0%,#6046b744,transparent 48%),
+    linear-gradient(135deg,#151b36,#10182b);
+}
+.eyebrow{font-size:10px;letter-spacing:2.2px;color:var(--cyan);font-weight:800}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-2px;margin:13px 0}
+.gradient{background:linear-gradient(90deg,#b9a3ff,#68dff2);color:transparent;background-clip:text}
+.sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:740px}
+.btn{
+  border:1px solid var(--line);background:#171f38;color:white;
+  padding:11px 16px;border-radius:9px;font-size:12px;font-weight:750;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;
+}
+.btn:hover{background:#222c4c;border-color:#8974ee}
+.btn.primary{border:0;background:linear-gradient(110deg,#8c69ff,#579eea);box-shadow:0 7px 25px #765aff30}
+.btn.ghost{background:transparent}
+.btn.small{padding:8px 11px;font-size:11px}
+.hero-actions,.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:34px 0 16px;gap:12px}
+h2{font-size:21px;margin:0 0 8px}
+h3{font-size:15px;margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:11px;line-height:1.6}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}
+.project-card,.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;padding:19px;min-width:0;
+}
+.project-card:hover{border-color:#8c72e7}
+.project-thumb{
+  height:110px;border-radius:11px;margin-bottom:14px;
+  background:radial-gradient(circle at 75% 15%,#7964d9,#25224f 48%,#121a31);
+  display:grid;place-items:center;font-size:35px;
+}
+.project-card p{font-size:11px;color:var(--muted);line-height:1.6}
+.project-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.empty{
+  grid-column:1/-1;border:1px dashed #394361;border-radius:15px;
+  padding:45px 20px;text-align:center;color:var(--muted);
+}
+.empty-icon{font-size:36px;margin-bottom:12px}
+.form-wrap{max-width:820px;margin:15px auto}
+.field{margin:18px 0}
+.field label{display:block;font-size:11px;font-weight:800;margin-bottom:8px;letter-spacing:1px}
+.field input,.field textarea{
+  width:100%;background:#090f20;border:1px solid #303a59;
+  border-radius:9px;padding:13px;color:white;
+}
+.field input:focus,.field textarea:focus{outline:2px solid var(--purple);border-color:transparent}
+.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.choice{
+  border:1px solid var(--line);border-radius:12px;padding:20px;
+  background:#111a2e;text-align:left;color:white;
+}
+.choice:hover{border-color:var(--purple);background:#1a2140}
+.choice strong{display:block;margin:9px 0 5px}
+.choice span{font-size:11px;color:var(--muted);line-height:1.5}
+.workspace-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.workspace-title{font-size:25px;font-weight:850;margin-top:7px}
+.workspace-layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.work-panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}
+.work-panel-head{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:14px 16px;background:#151e35;border-bottom:1px solid var(--line);
+  font-size:11px;font-weight:800;
+}
+#htmlEditor{
+  width:100%;min-height:560px;resize:vertical;display:block;
+  background:#080d1b;color:#d7e5ff;border:0;padding:19px;
+  font:12px/1.65 Consolas,monospace;tab-size:2;outline:none;
+}
+#preview{width:100%;height:560px;background:white;border:0;display:block}
+.editor-tools{display:flex;gap:8px;flex-wrap:wrap;padding:13px}
+.warning{
+  border:1px solid #b98b3a55;background:#8b672019;
+  color:#e9d5aa;padding:14px;border-radius:12px;
+  font-size:12px;line-height:1.6;margin:18px 0;
+}
+.status-box{border:1px solid var(--line);background:#111a2e;border-radius:13px;padding:17px;margin:18px 0}
+.status-row{display:flex;align-items:center;gap:10px;font-weight:800}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#8893a9}
+.status-dot.running{background:#ffc46b;box-shadow:0 0 12px #ffc46b88}
+.status-dot.done{background:var(--green);box-shadow:0 0 12px #55dfa588}
+.status-dot.failed{background:var(--red)}
+.progress{height:6px;background:#27304a;border-radius:99px;overflow:hidden;margin:15px 0 8px}
+.progress-fill{height:100%;width:8%;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .3s}
+.link-list{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.link-list a{overflow-wrap:anywhere}
+.login-panel{
+  margin-top:23px;padding:22px;border-radius:15px;
+  border:1px solid #8b76e955;background:#17172f;
+}
+#toast{
+  position:fixed;bottom:22px;right:22px;z-index:10;
+  max-width:min(420px,calc(100vw - 44px));
+  padding:14px 17px;background:#1b2540;border:1px solid #6473a7;
+  border-radius:12px;box-shadow:0 12px 40px #0008;
+  font-size:12px;line-height:1.6;display:none;
+}
+#toast.bad{border-color:#ff8298}
+@media(max-width:850px){
+  .sidebar{width:75px;padding:20px 10px}
+  .brand{padding:4px 7px 30px}
+  .brand-name,.brand-sub,.nav-label,.nav-text,.connection-text{display:none}
+  .brand-mark{width:42px;height:42px}
+  .nav-btn{justify-content:center;padding:14px 5px;font-size:18px}
+  .connection-small{text-align:center;padding:10px}
+  .page{padding:25px 18px 45px}
+  .workspace-layout{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .topbar{padding:12px 15px}
+  .account-name{display:none}
+  .hero{padding:25px}
+  .choice-grid{grid-template-columns:1fr}
+  #htmlEditor,#preview{min-height:420px;height:420px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar">
-  <div class="brand">
-    <div class="brand-mark">N</div>
-    <div><div class="brand-name">NEXUS</div><div class="brand-sub">WEBSITE STUDIO</div></div>
-  </div>
-  <div class="nav-label">WORKSPACE</div>
-  <button class="nav-btn active" id="navHome" onclick="showDashboard()"><span class="nav-icon">⌂</span><span class="nav-text">My Websites</span></button>
-  <button class="nav-btn" id="navCreate" onclick="startCreate()"><span class="nav-icon">＋</span><span class="nav-text">Create Website</span></button>
-  <div class="nav-label" style="margin-top:28px">PUBLISHING</div>
-  <button class="nav-btn" id="navSettings" onclick="showSettings()"><span class="nav-icon">⚙</span><span class="nav-text">GitHub Connection</span></button>
-  <div class="sidebar-bottom">
-    <div class="connection-small"><span class="connection-dot" id="connectionDot"></span><span class="connection-text" id="connectionLabel">GitHub not connected</span></div>
-    <div class="small muted" style="padding:5px 10px">NEXUS STUDIO · FREE EDITION</div>
-  </div>
-</aside>
-
-<main class="main">
-<header class="topbar">
-  <div class="crumb">NEXUS <span style="color:#59627d"> / </span> <strong id="breadcrumb">My Websites</strong></div>
-  <div class="top-actions">
-    <button class="btn ghost" onclick="showSettings()">⚙ GitHub settings</button>
-    <button class="btn primary" onclick="startCreate()">＋ New website</button>
-  </div>
-</header>
-
-<section class="page" id="dashboard">
-  <div class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
-      <h1>Ideas become<br><span class="gradient-text">websites here.</span></h1>
-      <p class="sub">Create a website, write or paste your HTML, see the result instantly, save your work, and publish it to GitHub Pages.</p>
-      <div class="hero-actions">
-        <button class="btn primary" onclick="startCreate()">＋ Create a website</button>
-        <button class="btn" onclick="showSettings()">Connect GitHub →</button>
-      </div>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <div><div class="brand-name">NEXUS</div><div class="brand-sub">WEBSITE STUDIO</div></div>
     </div>
-  </div>
-  <div class="section-head">
-    <div><h2>My Websites</h2><div class="small muted">Your saved projects on this device.</div></div>
-    <span class="small muted" id="projectCount">0 projects</span>
-  </div>
-  <div class="projects" id="projectList"></div>
-  <p class="small muted" style="margin-top:18px">Your projects are saved in this browser. They are not automatically synced between devices.</p>
-</section>
 
-<section class="page hidden" id="createPage">
-  <div class="form-wrap">
-    <div class="eyebrow">NEW PROJECT · STEP 1 OF 2</div>
-    <h1>Create your website.</h1>
-    <p class="sub">Give your project a name. You can change the website code and design in the next step.</p>
-    <div class="panel" style="margin-top:25px">
-      <div class="field"><label for="newName">WEBSITE NAME</label><input id="newName" maxlength="60" placeholder="e.g. My Portfolio"></div>
-      <div class="field"><label>HOW WOULD YOU LIKE TO START?</label>
-        <div class="choice-grid">
-          <button class="choice" onclick="chooseTemplate('starter')"><div style="font-size:23px">✧</div><strong>Starter website</strong><span>Start with a simple, editable example website.</span></button>
-          <button class="choice" onclick="chooseTemplate('blank')"><div style="font-size:23px">＋</div><strong>Blank canvas</strong><span>Start with an empty HTML document.</span></button>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-btn active" id="navDashboard" onclick="showDashboard()">
+      <span>⌂</span><span class="nav-text">My websites</span>
+    </button>
+    <button class="nav-btn" id="navCreate" onclick="startCreate()">
+      <span>＋</span><span class="nav-text">Create website</span>
+    </button>
+
+    <div class="sidebar-bottom">
+      <div class="connection-small">
+        <span class="connection-dot" id="connectionDot"></span>
+        <span class="connection-text" id="connectionText">Checking account…</span>
+      </div>
+      <button class="nav-btn" onclick="showDashboard()">
+        <span>⚙</span><span class="nav-text">Dashboard</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">NEXUS <span> / </span> <strong id="breadcrumb">My Websites</strong></div>
+      <div class="account">
+        <a class="btn primary small hidden" id="signInLink" href="/api/auth/github">Connect GitHub</a>
+        <img class="avatar hidden" id="accountAvatar" alt="">
+        <span class="account-name" id="accountName">Checking account…</span>
+        <button class="btn ghost small hidden" id="logoutButton" onclick="logout()">Sign out</button>
+      </div>
+    </header>
+
+    <section class="page" id="dashboardPage">
+      <div class="hero">
+        <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
+        <h1>Ideas become<br><span class="gradient">websites here.</span></h1>
+        <p class="sub">Create your website, edit your HTML, see a live preview, save your work to your account, and publish it to GitHub Pages with one button.</p>
+        <div class="hero-actions">
+          <button class="btn primary" onclick="startCreate()">＋ Create a website</button>
+          <button class="btn" onclick="loadProjects()">↻ Refresh projects</button>
         </div>
       </div>
-      <button class="btn ghost" onclick="showDashboard()">← Cancel</button>
-    </div>
-  </div>
-</section>
 
-<section class="page hidden" id="settingsPage">
-  <div class="form-wrap">
-    <div class="eyebrow">PUBLISHING · GITHUB CONNECTION</div>
-    <h1>Connect GitHub.</h1>
-    <p class="sub">Connect your GitHub account to publish websites from NEXUS.</p>
-    <div class="notice warn"><strong>First time here?</strong> You must have a GitHub account. NEXUS cannot create a GitHub account for you, but you can connect one here. Each website is published into its own repository.</div>
-    <div class="panel">
-      <div class="field"><label for="ghUser">GITHUB USERNAME</label><input id="ghUser" placeholder="Your GitHub username"></div>
-      <div class="field"><label for="ghRepo">DESTINATION REPOSITORY</label><input id="ghRepo" placeholder="e.g. nexus-published-websites"><small>Enter the exact name of an existing repository in your GitHub account. For free GitHub Pages, it should be public.</small></div>
-      <div class="field"><label for="ghBranch">PUBLISHING BRANCH</label><input id="ghBranch" value="main" readonly><small>NEXUS uses <strong>main</strong> and the repository root <strong>/</strong> automatically.</small></div>
-      <div class="field"><label for="ghToken">PERSONAL ACCESS TOKEN</label><input id="ghToken" type="password" autocomplete="off" placeholder="Paste your GitHub token here"><small>The token is kept in memory for this browser session only. It is not saved in browser storage. Refreshing the page means you must enter it again.</small></div>
-      <div class="notice">
-        **Required fine-grained token permissions for this repository:**
-        <br>• Contents — Read and write
-        <br>• Pages — Read and write
-        <br>• Actions — Read-only
-        <br>• Metadata — Read-only
-        <br><br>Restrict repository access to the publishing repository only.
+      <div class="login-panel hidden" id="loginPanel">
+        <h2>Connect your GitHub account</h2>
+        <p class="sub">Sign in once. NEXUS will use your secure connection to save projects and publish websites. You do not need to paste a personal access token.</p>
+        <a class="btn primary" href="/api/auth/github">Continue with GitHub →</a>
       </div>
-      <button class="btn primary" onclick="saveGitHubSettings()">Save GitHub connection</button>
-      <button class="btn ghost" onclick="showDashboard()">Cancel</button>
-      <div id="connectionStatus" class="status hidden"></div>
-    </div>
-    <p class="small muted" style="margin-top:15px">Security: a token used in a browser can be seen by someone who gains access to that browser session. Never put it in your HTML code or share it in a chat. Revoke it in GitHub when you no longer need it.</p>
-  </div>
-</section>
 
-<section class="page hidden" id="workspacePage">
-  <div class="workspace-page">
-    <div class="workspace-head">
-      <div><div class="eyebrow">WEBSITE EDITOR</div><div class="workspace-title" id="workspaceName">My website</div><div class="small muted">Edit your HTML on the left. Your preview appears on the right.</div></div>
-      <div class="top-actions">
+      <div class="section-head">
+        <div>
+          <h2>My Websites</h2>
+          <div class="small muted">Your projects are saved to your NEXUS account.</div>
+        </div>
+        <span class="small muted" id="projectCount">0 projects</span>
+      </div>
+      <div class="projects" id="projectList"></div>
+    </section>
+
+    <section class="page hidden" id="createPage">
+      <div class="form-wrap">
+        <div class="eyebrow">NEW PROJECT · STEP 1</div>
+        <h1>Create your website.</h1>
+        <p class="sub">Choose a name and a starting point. Your project will be saved to your signed-in NEXUS account.</p>
+        <div class="panel">
+          <div class="field">
+            <label for="newName">WEBSITE NAME</label>
+            <input id="newName" maxlength="60" placeholder="e.g. My Portfolio">
+          </div>
+          <div class="field">
+            <label>CHOOSE YOUR STARTING POINT</label>
+            <div class="choice-grid">
+              <button class="choice" onclick="createProject('starter')">
+                <div style="font-size:25px">✧</div>
+                <strong>Starter website</strong>
+                <span>A polished starter page you can customise.</span>
+              </button>
+              <button class="choice" onclick="createProject('blank')">
+                <div style="font-size:25px">＋</div>
+                <strong>Blank canvas</strong>
+                <span>Start with a clean HTML document.</span>
+              </button>
+            </div>
+          </div>
+          <button class="btn ghost" onclick="showDashboard()">← Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page hidden" id="editorPage">
+      <div class="workspace-head">
+        <div>
+          <div class="eyebrow">WEBSITE EDITOR</div>
+          <div class="workspace-title" id="workspaceName">My website</div>
+          <div class="small muted">Edit your HTML on the left. Your preview appears on the right.</div>
+        </div>
         <button class="btn" onclick="showDashboard()">← My Websites</button>
-        <button class="btn" onclick="showSettings()">GitHub settings</button>
       </div>
-    </div>
-    <div class="workspace-layout">
-      <div class="work-panel">
-        <div class="work-panel-head"><span>〈/〉 HTML CODE</span><span id="saveState">Unsaved changes</span></div>
-        <textarea id="codeEditor" spellcheck="false" aria-label="HTML code editor" placeholder="Paste your complete HTML code here..."></textarea>
-        <div class="editor-tools">
-          <button class="btn" onclick="updatePreview()">↻ Update preview</button>
-          <button class="btn" onclick="saveChanges()">Save changes</button>
-          <button class="btn ghost" onclick="openAI()">AI tools</button>
+
+      <div class="workspace-layout">
+        <div class="work-panel">
+          <div class="work-panel-head">
+            <span>〈/〉 HTML CODE</span>
+            <span id="saveState">Saved</span>
+          </div>
+          <textarea id="htmlEditor" spellcheck="false" aria-label="HTML code editor" placeholder="Paste your complete HTML code here..."></textarea>
+          <div class="editor-tools">
+            <button class="btn" onclick="updatePreview()">↻ Preview</button>
+            <button class="btn" onclick="saveChanges()">Save changes</button>
+            <button class="btn primary" id="publishButton" onclick="publishWebsite()">Finish & Publish →</button>
+          </div>
+        </div>
+        <div class="work-panel">
+          <div class="work-panel-head">
+            <span>◉ LIVE PREVIEW</span>
+            <span>Current HTML</span>
+          </div>
+          <iframe id="preview" title="Website preview" sandbox="allow-forms allow-scripts allow-popups"></iframe>
         </div>
       </div>
-      <div class="work-panel">
-        <div class="work-panel-head"><span>◉ LIVE PREVIEW</span><span>Preview of your current code</span></div>
-        <iframe id="preview" title="Website preview" sandbox="allow-forms allow-modals allow-popups allow-scripts allow-same-origin"></iframe>
-      </div>
-    </div>
-  </div>
-  <div class="bottom-bar">
-    <div><strong style="font-size:12px">Ready to publish?</strong><div class="bottom-note">Upload your code and let NEXUS check the GitHub Pages deployment.</div></div>
-    <div style="display:flex;gap:9px"><button class="btn" onclick="saveChanges()">Save changes</button><button class="btn primary" id="publishButton" onclick="publishWebsite()">Commit Code &amp; Publish →</button></div>
-  </div>
-</section>
 
-<section class="page hidden" id="publishedPage">
-  <div class="published">
-    <div class="published-top">
-      <div class="success-mark" id="publishedMark">↑</div>
-      <div class="eyebrow">NEXUS PUBLISHING CENTRE</div>
-      <h1 id="publishedHeading">Your code was uploaded.</h1>
-      <p class="sub" style="margin:10px auto">Uploading the code and deploying the live website are two separate steps. We check GitHub's deployment status below.</p>
-      <div class="url-box" id="publishedUrl"></div>
-      <div class="top-actions" style="justify-content:center">
-        <button class="btn primary" id="visitSite" onclick="visitPublishedSite()" disabled>Visit website ↗</button>
-        <button class="btn" onclick="backToCode()">← Back to Code</button>
-        <button class="btn ghost" onclick="showDashboard()">My Websites</button>
-      </div>
-    </div>
+      <p class="small muted" style="margin-top:15px">
+        NEXUS saves your HTML to your account. Publishing creates a separate GitHub repository for this website.
+      </p>
+    </section>
 
-    <div class="panel">
-      <h2>Deployment progress</h2>
-      <p class="small muted">This status comes from GitHub Pages. A green upload confirmation does not mean the website is live yet.</p>
-      <div class="status wait" id="deployStatus">
-        <div class="status-head"><span class="status-light running" id="deployLight"></span><span id="deployTitle">Preparing deployment check…</span></div>
-        <div id="deployMessage">Waiting for GitHub Pages to report its build status.</div>
-        <div class="progress-track"><div class="progress-fill" id="deployProgress"></div></div>
-        <div class="small" id="deployUpdated">Checking GitHub…</div>
-      </div>
-      <div class="top-actions">
-        <button class="btn primary" id="refreshDeploy" onclick="checkDeployment(true)">↻ Refresh deployment status</button>
-        <a class="btn" id="actionsLink" href="#" target="_blank" rel="noopener">See progress with Actions ↗</a>
-        <a class="btn" id="pagesLink" href="#" target="_blank" rel="noopener">Open Pages settings ↗</a>
-      </div>
-    </div>
+    <section class="page hidden" id="publishedPage">
+      <div class="form-wrap">
+        <div class="eyebrow">NEXUS PUBLISHING CENTRE</div>
+        <h1 id="publishHeading">Preparing your website.</h1>
+        <p class="sub" id="publishDescription">NEXUS is sending your saved website to GitHub.</p>
 
-    <h2 style="margin-top:28px">If GitHub Pages needs setting up</h2>
-    <p class="small muted">NEXUS tries to configure this automatically. If GitHub does not allow it, follow these instructions:</p>
-    <div class="deploy-steps">
-      <div class="deploy-step">
-        <div class="step-number">1</div>
-        <h3>Open Pages settings</h3>
-        <p>Click the Pages settings link above. Find the Build and deployment section.</p>
-        <a class="btn" id="pagesLink2" href="#" target="_blank" rel="noopener">Open Pages settings ↗</a>
+        <div class="status-box">
+          <div class="status-row">
+            <span class="status-dot running" id="statusDot"></span>
+            <span id="statusTitle">Starting publishing…</span>
+          </div>
+          <p class="small muted" id="statusMessage">Waiting for GitHub.</p>
+          <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="small muted" id="statusChecked">Checking deployment status…</div>
+        </div>
+
+        <div class="panel">
+          <h2>Your website links</h2>
+          <p class="small muted">The live website link becomes ready when GitHub reports that the Pages build succeeded.</p>
+          <div class="link-list">
+            <a class="btn primary" id="liveLink" href="#" target="_blank" rel="noopener">Visit live website ↗</a>
+            <a class="btn" id="repoLink" href="#" target="_blank" rel="noopener">GitHub repository ↗</a>
+            <a class="btn" id="actionsLink" href="#" target="_blank" rel="noopener">GitHub Actions ↗</a>
+            <a class="btn" id="pagesLink" href="#" target="_blank" rel="noopener">Pages settings ↗</a>
+          </div>
+        </div>
+
+        <div class="warning">
+          <strong>Publishing visibility:</strong> On GitHub Free, the publishing repository must be public. That means your website's source code will be visible to everyone. Never include passwords, private keys, personal tokens or other secrets in your website code.
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" onclick="checkDeployment(true)">↻ Check deployment</button>
+          <button class="btn" onclick="backToEditor()">← Back to editor</button>
+          <button class="btn ghost" onclick="showDashboard()">My Websites</button>
+        </div>
       </div>
-      <div class="deploy-step">
-        <div class="step-number">2</div>
-        <h3>Select the source</h3>
-        <p>Choose <strong>Deploy from a branch</strong>. Select branch <strong>main</strong> and folder <strong>/(root)</strong>, then click <strong>Save</strong>.</p>
-      </div>
-      <div class="deploy-step">
-        <div class="step-number">3</div>
-        <h3>Watch the deployment</h3>
-        <p>Open Actions to see whether GitHub is building the website. A yellow circle means it is still working. A green tick means that workflow succeeded.</p>
-        <a class="btn" id="actionsLink2" href="#" target="_blank" rel="noopener">See Actions ↗</a>
-      </div>
-      <div class="deploy-step">
-        <div class="step-number">4</div>
-        <h3>Visit your website</h3>
-        <p>When the Pages build reports <strong>built</strong>, use Visit website. It can take a little longer for the public page to become available.</p>
-        <button class="btn" onclick="checkDeployment(true)">Check again ↻</button>
-      </div>
-    </div>
-    <div class="notice warn" id="manualNotice">If automatic setup is blocked, check that your token has Pages read/write and Actions read permissions, and that the repository is public.</div>
-  </div>
-</section>
-</main>
+    </section>
+  </main>
 </div>
 
-<div class="modal-backdrop hidden" id="aiModal">
-  <div class="modal">
-    <div class="modal-head"><div><div class="eyebrow">OPTIONAL · AI ASSISTANCE</div><h2 style="margin-top:8px">How would you like to create?</h2></div><button class="close" onclick="closeAI()" aria-label="Close">×</button></div>
-    <p class="sub">Use an AI tool to generate HTML, then copy its code and paste it into the NEXUS editor.</p>
-    <div class="ai-links">
-      <a class="ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT<span>Generate HTML code</span></a>
-      <a class="ai-link" href="https://claude.ai/" target="_blank" rel="noopener">Claude<span>Generate HTML code</span></a>
-      <a class="ai-link" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini<span>Generate HTML code</span></a>
-    </div>
-    <div class="notice">After generating your code, copy the complete HTML document. Return to NEXUS, paste it into the HTML editor, and click <strong>Update preview</strong>.</div>
-    <button class="btn primary" style="width:100%" onclick="closeAI()">Continue to my code editor</button>
-  </div>
-</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const STARTER = `<!DOCTYPE html>
@@ -374,319 +406,482 @@ footer{padding:30px 8%;background:#111322;color:white}
 </body>
 </html>`;
 
-let projects=[];
-let currentId=null;
-let githubToken="";
-let githubSettings={username:"",repo:"",branch:"main"};
-let lastPublishedUrl="";
-let deployPollTimer=null;
-let deployPollCount=0;
-let pagesReady=false;
+let currentUser = null;
+let projects = [];
+let currentProject = null;
+let pollTimer = null;
+let pollCount = 0;
+let lastPublish = null;
 
-function loadProjects(){
-  try{projects=JSON.parse(localStorage.getItem("nexus_projects")||"[]");}
-  catch(e){projects=[];}
-  renderProjects();
+function el(id) {
+  return document.getElementById(id);
 }
-function persistProjects(){localStorage.setItem("nexus_projects",JSON.stringify(projects));}
-function currentProject(){return projects.find(p=>p.id===currentId);}
-function showPage(id,title){
-  ["dashboard","createPage","settingsPage","workspacePage","publishedPage"].forEach(x=>document.getElementById(x).classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
-  document.getElementById("breadcrumb").textContent=title;
-  document.getElementById("navHome").classList.toggle("active",id==="dashboard");
-  document.getElementById("navCreate").classList.toggle("active",id==="createPage");
-  document.getElementById("navSettings").classList.toggle("active",id==="settingsPage");
-  window.scrollTo(0,0);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
-function showDashboard(){
-  renderProjects();showPage("dashboard","My Websites");
-  document.querySelector(".bottom-bar").classList.add("hidden");
+
+function toast(message, bad = false) {
+  const box = el("toast");
+  box.textContent = message;
+  box.className = bad ? "bad" : "";
+  box.style.display = "block";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => box.style.display = "none", 4500);
 }
-function startCreate(){
-  document.getElementById("newName").value="";
-  showPage("createPage","Create Website");
-}
-function chooseTemplate(type){
-  const name=document.getElementById("newName").value.trim();
-  if(!name){alert("Please enter a name for your website first.");document.getElementById("newName").focus();return;}
-  const p={id:Date.now().toString(),name,html:type==="blank"?"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>"+escapeHTML(name)+"</title>\n</head>\n<body>\n\n</body>\n</html>":STARTER,updated:new Date().toLocaleString()};
-  projects.unshift(p);persistProjects();currentId=p.id;openWorkspace();openAI();
-}
-function escapeHTML(s){
-  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function renderProjects(){
-  const list=document.getElementById("projectList");
-  document.getElementById("projectCount").textContent=projects.length+" project"+(projects.length===1?"":"s");
-  if(!projects.length){
-    list.innerHTML='<div class="empty"><div class="empty-icon">✧</div><h3>No websites yet</h3><p>Create your first website to see it here.</p><button class="btn primary" onclick="startCreate()">＋ Create your first website</button></div>';
-    return;
-  }
-  list.innerHTML=projects.map(p=>`<article class="project-card">
-    <div class="project-thumb">✧</div>
-    <h3>${escapeHTML(p.name)}</h3>
-    <p>Last saved: ${escapeHTML(p.updated||"Not saved yet")}</p>
-    <div class="project-actions"><button class="btn primary" onclick="openProject('${p.id}')">Open project</button><button class="btn danger" onclick="deleteProject('${p.id}')">Delete</button></div>
-  </article>`).join("");
-}
-function openProject(id){currentId=id;openWorkspace();}
-function deleteProject(id){
-  if(!confirm("Delete this website from NEXUS on this device?"))return;
-  projects=projects.filter(p=>p.id!==id);persistProjects();renderProjects();
-}
-function openWorkspace(){
-  const p=currentProject();if(!p){showDashboard();return;}
-  document.getElementById("workspaceName").textContent=p.name;
-  document.getElementById("codeEditor").value=p.html;
-  document.getElementById("saveState").textContent="Saved version";
-  updatePreview();showPage("workspacePage",p.name);
-  document.querySelector(".bottom-bar").classList.remove("hidden");
-}
-function updatePreview(){
-  document.getElementById("preview").srcdoc=document.getElementById("codeEditor").value;
-  document.getElementById("saveState").textContent="Preview updated";
-}
-function saveChanges(){
-  const p=currentProject();if(!p)return;
-  p.html=document.getElementById("codeEditor").value;
-  p.updated=new Date().toLocaleString();
-  persistProjects();
-  document.getElementById("saveState").textContent="✓ Changes saved";
-  updatePreview();
-}
-function backToCode(){if(currentProject())openWorkspace();}
-function openAI(){document.getElementById("aiModal").classList.remove("hidden");}
-function closeAI(){document.getElementById("aiModal").classList.add("hidden");}
-function showSettings(){
-  document.getElementById("ghUser").value=githubSettings.username||"";
-  document.getElementById("ghRepo").value=githubSettings.repo||"";
-  document.getElementById("ghBranch").value="main";
-  document.getElementById("ghToken").value="";
-  document.getElementById("connectionStatus").classList.add("hidden");
-  showPage("settingsPage","GitHub Connection");
-}
-function updateConnectionLabel(){
-  const connected=!!(githubSettings.username&&githubSettings.repo&&githubToken);
-  document.getElementById("connectionDot").style.background=connected?"#55dfa5":"#7d87a3";
-  document.getElementById("connectionLabel").textContent=connected?"GitHub ready in this session":"GitHub not connected";
-}
-function saveGitHubSettings(){
-  const username=document.getElementById("ghUser").value.trim();
-  const repo=document.getElementById("ghRepo").value.trim();
-  const token=document.getElementById("ghToken").value.trim();
-  const status=document.getElementById("connectionStatus");
-  status.className="status";
-  if(!username||!repo||!token){
-    status.textContent="Please enter your GitHub username, destination repository and token.";
-    status.classList.add("bad");status.classList.remove("hidden");return;
-  }
-  if(!/^[A-Za-z0-9-]+$/.test(username)||!/^[A-Za-z0-9._-]+$/.test(repo)){
-    status.textContent="Check the GitHub username and repository name. Do not include a URL or slash.";
-    status.classList.add("bad");status.classList.remove("hidden");return;
-  }
-  if(repo.toLowerCase()==="nexus-digital-platform"){
-    status.textContent="Choose a separate publishing repository. Do not publish over the NEXUS platform repository.";
-    status.classList.add("bad");status.classList.remove("hidden");return;
-  }
-  githubSettings={username,repo,branch:"main"};
-  githubToken=token;
-  updateConnectionLabel();
-  status.textContent="Connection details entered for this browser session. The token is not saved to browser storage. You can now return to your project and publish.";
-  status.classList.add("good");status.classList.remove("hidden");
-}
-function apiHeaders(){
-  return {"Authorization":"Bearer "+githubToken,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};
-}
-function repoApi(){
-  return "https://api.github.com/repos/"+encodeURIComponent(githubSettings.username)+"/"+encodeURIComponent(githubSettings.repo);
-}
-async function apiRequest(url,options={}){
-  const response=await fetch(url,{...options,headers:{...apiHeaders(),...(options.headers||{})}});
-  let data={};
-  try{data=await response.json();}catch(e){}
-  if(!response.ok){
-    const error=new Error(data.message||("GitHub API error "+response.status));
-    error.status=response.status;error.data=data;throw error;
-  }
-  return data;
-}
-function githubLinks(){
-  const base="https://github.com/"+encodeURIComponent(githubSettings.username)+"/"+encodeURIComponent(githubSettings.repo);
-  const actions=base+"/actions";
-  const pages=base+"/settings/pages";
-  ["actionsLink","actionsLink2"].forEach(id=>document.getElementById(id).href=actions);
-  ["pagesLink","pagesLink2"].forEach(id=>document.getElementById(id).href=pages);
-}
-function setDeployUI(kind,title,message,progress){
-  const box=document.getElementById("deployStatus");
-  const light=document.getElementById("deployLight");
-  box.className="status "+(kind==="done"?"good":kind==="failed"?"bad":"wait");
-  light.className="status-light "+(kind==="done"?"done":kind==="failed"?"failed":"running");
-  document.getElementById("deployTitle").textContent=title;
-  document.getElementById("deployMessage").textContent=message;
-  document.getElementById("deployProgress").style.width=progress+"%";
-  document.getElementById("deployUpdated").textContent="Last checked: "+new Date().toLocaleTimeString();
-  document.getElementById("publishedHeading").textContent=kind==="done"?"Your website is deployed!":kind==="failed"?"Deployment needs attention":"Your website is being prepared.";
-  document.getElementById("publishedMark").textContent=kind==="done"?"✓":kind==="failed"?"!":"↑";
-  document.getElementById("visitSite").disabled=kind!=="done";
-  document.getElementById("visitSite").style.opacity=kind==="done"?"1":".45";
-}
-function visitPublishedSite(){
-  if(!pagesReady||!lastPublishedUrl)return;
-  window.open(lastPublishedUrl,"_blank","noopener");
-}
-async function configurePages(){
-  const api=repoApi()+"/pages";
-  const source={source:{branch:"main",path:"/"}};
-  try{
-    await apiRequest(api,{method:"POST",body:JSON.stringify(source)});
-    return "created";
-  }catch(error){
-    if(error.status===409||error.status===422){
-      try{
-        await apiRequest(api,{method:"PUT",body:JSON.stringify(source)});
-        return "updated";
-      }catch(updateError){
-        if(updateError.status===422)return "already";
-        throw updateError;
-      }
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    ...options,
+    credentials: "same-origin",
+    headers: {
+      "Accept": "application/json",
+      ...(options.body ? {"Content-Type":"application/json"} : {}),
+      ...(options.headers || {})
     }
+  });
+
+  let data = {};
+  try {
+    data = await response.json();
+  } catch {}
+
+  if (!response.ok) {
+    const error = new Error(data.error || `Request failed (${response.status}).`);
+    error.status = response.status;
+    error.data = data;
     throw error;
   }
+
+  return data;
 }
-async function publishWebsite(){
-  const p=currentProject();if(!p)return;
-  saveChanges();
-  if(!githubToken){
-    alert("First open GitHub settings, enter your username, destination repository and token, then save the connection.");
-    showSettings();return;
+
+function showPage(id, title) {
+  ["dashboardPage","createPage","editorPage","publishedPage"].forEach(page => {
+    el(page).classList.toggle("hidden", page !== id);
+  });
+
+  el("breadcrumb").textContent = title;
+  el("navDashboard").classList.toggle("active", id === "dashboardPage");
+  el("navCreate").classList.toggle("active", id === "createPage");
+  window.scrollTo(0, 0);
+}
+
+function showDashboard() {
+  clearTimeout(pollTimer);
+  renderProjects();
+  showPage("dashboardPage", "My Websites");
+}
+
+function updateAccountUI() {
+  const signedIn = Boolean(currentUser);
+
+  el("signInLink").classList.toggle("hidden", signedIn);
+  el("logoutButton").classList.toggle("hidden", !signedIn);
+  el("accountAvatar").classList.toggle("hidden", !signedIn || !currentUser.avatarUrl);
+  el("accountName").textContent = signedIn
+    ? (currentUser.displayName || currentUser.githubLogin)
+    : "Not signed in";
+
+  if (signedIn && currentUser.avatarUrl) {
+    el("accountAvatar").src = currentUser.avatarUrl;
+    el("accountAvatar").alt = "GitHub profile picture";
   }
-  clearTimeout(deployPollTimer);
-  const btn=document.getElementById("publishButton");
-  btn.disabled=true;
-  try{
-    const {username,repo}=githubSettings;
-    const headers=apiHeaders();
-    const api=repoApi();
-    setTemporaryPublishMessage("Checking your GitHub repository…");
-    const repoInfo=await apiRequest(api);
-    if(repoInfo.private){
-      throw new Error("This repository is private. For the free GitHub Pages setup used here, make the repository public in GitHub Settings.");
+
+  el("connectionDot").style.background = signedIn ? "#55dfa5" : "#ff8298";
+  el("connectionText").textContent = signedIn
+    ? "GitHub account connected"
+    : "GitHub not connected";
+
+  el("loginPanel").classList.toggle("hidden", signedIn);
+}
+
+async function loadProjects() {
+  if (!currentUser) {
+    projects = [];
+    renderProjects();
+    return;
+  }
+
+  try {
+    const data = await api("/api/projects");
+    projects = data.projects || [];
+    renderProjects();
+  } catch (error) {
+    toast(error.message, true);
+  }
+}
+
+function renderProjects() {
+  const list = el("projectList");
+
+  el("projectCount").textContent =
+    `${projects.length} project${projects.length === 1 ? "" : "s"}`;
+
+  if (!projects.length) {
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">✧</div>
+        <h3>No websites yet</h3>
+        <p>Create your first website and it will be saved to your NEXUS account.</p>
+        <button class="btn primary" onclick="startCreate()">＋ Create your first website</button>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = projects.map(project => {
+    const updated = project.updated_at
+      ? new Date(project.updated_at.replace(" ", "T") + "Z").toLocaleString()
+      : "Recently";
+
+    const status = project.deployment_status || "draft";
+    const published = Boolean(project.pages_url);
+
+    return `
+      <article class="project-card">
+        <div class="project-thumb">✧</div>
+        <h3>${escapeHTML(project.name)}</h3>
+        <p>Last updated: ${escapeHTML(updated)}</p>
+        <p>Status: ${escapeHTML(status)}</p>
+        <div class="project-actions">
+          <button class="btn primary" onclick="openProject('${project.id}')">Open editor</button>
+          ${published
+            ? `<a class="btn small" href="${escapeHTML(project.pages_url)}" target="_blank" rel="noopener">Live site ↗</a>`
+            : ""}
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function startCreate() {
+  if (!currentUser) {
+    toast("Connect your GitHub account before creating a project.", true);
+    return;
+  }
+
+  el("newName").value = "";
+  showPage("createPage", "Create Website");
+  el("newName").focus();
+}
+
+function blankHTML(name) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHTML(name)}</title>
+</head>
+<body>
+  <h1>${escapeHTML(name)}</h1>
+  <p>Your new website starts here.</p>
+</body>
+</html>`;
+}
+
+async function createProject(type) {
+  const name = el("newName").value.trim();
+
+  if (!name) {
+    toast("Please enter a name for your website.", true);
+    el("newName").focus();
+    return;
+  }
+
+  const html = type === "blank" ? blankHTML(name) : STARTER.replace(
+    "<title>My Website</title>",
+    `<title>${escapeHTML(name)}</title>`
+  );
+
+  try {
+    const result = await api("/api/projects", {
+      method: "POST",
+      body: JSON.stringify({ name, html })
+    });
+
+    currentProject = result.project;
+    await loadProjects();
+    openEditor();
+    toast("Your website has been saved to your NEXUS account.");
+  } catch (error) {
+    toast(error.message, true);
+  }
+}
+
+function openProject(id) {
+  currentProject = projects.find(project => project.id === id);
+
+  if (!currentProject) {
+    toast("Project not found. Refresh your projects.", true);
+    return;
+  }
+
+  openEditor();
+}
+
+function openEditor() {
+  el("workspaceName").textContent = currentProject.name;
+  el("htmlEditor").value = currentProject.html || "";
+  el("saveState").textContent = "Saved to NEXUS";
+  updatePreview();
+  showPage("editorPage", currentProject.name);
+}
+
+function updatePreview() {
+  el("preview").srcdoc = el("htmlEditor").value;
+}
+
+async function saveChanges(showMessage = true) {
+  if (!currentProject) return false;
+
+  const button = el("publishButton");
+  const name = currentProject.name;
+  const html = el("htmlEditor").value;
+
+  el("saveState").textContent = "Saving…";
+  if (button) button.disabled = true;
+
+  try {
+    const result = await api("/api/projects", {
+      method: "PUT",
+      body: JSON.stringify({
+        id: currentProject.id,
+        name,
+        html
+      })
+    });
+
+    currentProject = result.project;
+    const index = projects.findIndex(p => p.id === currentProject.id);
+
+    if (index >= 0) projects[index] = currentProject;
+
+    el("saveState").textContent = "✓ Saved to your account";
+    if (showMessage) toast("Your changes have been saved.");
+    return true;
+
+  } catch (error) {
+    el("saveState").textContent = "Save failed";
+    toast(error.message, true);
+    return false;
+
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+function setPublishedLinks(data) {
+  const links = [
+    ["liveLink", data.liveUrl],
+    ["repoLink", data.repositoryUrl],
+    ["actionsLink", data.actionsUrl],
+    ["pagesLink", data.pagesSettingsUrl]
+  ];
+
+  for (const [id, url] of links) {
+    const link = el(id);
+    if (url) {
+      link.href = url;
+      link.classList.remove("hidden");
+    } else {
+      link.href = "#";
+      link.classList.add("hidden");
     }
-    const fileUrl=api+"/contents/index.html?ref=main";
-    let sha=null;
-    try{
-      const file=await apiRequest(fileUrl);
-      sha=file.sha;
-    }catch(error){
-      if(error.status!==404)throw error;
-    }
-    setTemporaryPublishMessage("Uploading index.html to the main branch…");
-    const content=btoa(unescape(encodeURIComponent(p.html)));
-    const payload={message:"Publish "+p.name+" with NEXUS",content,branch:"main"};
-    if(sha)payload.sha=sha;
-    await apiRequest(api+"/contents/index.html",{method:"PUT",body:JSON.stringify(payload)});
-    lastPublishedUrl="https://"+username+".github.io/"+repo+"/";
-    document.getElementById("publishedUrl").textContent=lastPublishedUrl;
-    githubLinks();
-    pagesReady=false;
-    showPage("publishedPage","Deployment");
-    document.querySelector(".bottom-bar").classList.add("hidden");
-    setDeployUI("running","Code uploaded successfully","GitHub accepted your index.html commit. Now NEXUS is configuring GitHub Pages to use main and /(root).",35);
-    try{
-      const result=await configurePages();
-      document.getElementById("manualNotice").textContent=result==="already"?
-        "GitHub Pages already appears to be configured. NEXUS will now check its build status.":
-        "NEXUS has sent GitHub the request to use main and /(root). GitHub may take a little while to start the deployment.";
-    }catch(pageError){
-      document.getElementById("manualNotice").textContent="Automatic Pages setup could not be completed: "+pageError.message+". Check your token's Pages permission. Use Pages Settings to select Deploy from a branch, main and /(root), then Save.";
-    }
-    deployPollCount=0;
+  }
+
+  el("liveLink").style.opacity = data.status === "built" ? "1" : ".45";
+  el("liveLink").style.pointerEvents = data.status === "built" ? "auto" : "none";
+}
+
+function displayDeployment(status, message) {
+  const dot = el("statusDot");
+  dot.className = "status-dot";
+
+  if (status === "built") {
+    dot.classList.add("done");
+    el("publishHeading").textContent = "Your website is live!";
+    el("statusTitle").textContent = "Deployment successful";
+    el("progressFill").style.width = "100%";
+    el("publishDescription").textContent =
+      "GitHub Pages reports that your website has been built successfully.";
+  } else if (status === "errored" || status === "failed") {
+    dot.classList.add("failed");
+    el("publishHeading").textContent = "Deployment needs attention.";
+    el("statusTitle").textContent = "GitHub reported a build error";
+    el("progressFill").style.width = "45%";
+  } else {
+    dot.classList.add("running");
+    el("publishHeading").textContent = "Your website is being prepared.";
+    el("statusTitle").textContent = "Deployment in progress";
+    el("progressFill").style.width = "65%";
+  }
+
+  el("statusMessage").textContent = message;
+  el("statusChecked").textContent =
+    "Last checked: " + new Date().toLocaleTimeString();
+
+  if (lastPublish) {
+    setPublishedLinks({ ...lastPublish, status });
+  }
+}
+
+async function publishWebsite() {
+  if (!currentUser || !currentProject) {
+    toast("Please sign in and open a project first.", true);
+    return;
+  }
+
+  const accepted = confirm(
+    "NEXUS will create a PUBLIC GitHub repository for this website. " +
+    "Your HTML, CSS and JavaScript source code will be visible to everyone. " +
+    "Do not publish passwords, private keys or secret tokens. Continue?"
+  );
+
+  if (!accepted) return;
+
+  clearTimeout(pollTimer);
+
+  const button = el("publishButton");
+  button.disabled = true;
+  button.textContent = "Publishing…";
+
+  try {
+    const saved = await saveChanges(false);
+    if (!saved) return;
+
+    showPage("publishedPage", "Publishing");
+    displayDeployment("building", "Creating your GitHub repository and uploading index.html.");
+
+    const result = await api("/api/publish", {
+      method: "POST",
+      body: JSON.stringify({ projectId: currentProject.id })
+    });
+
+    lastPublish = result;
+    lastPublish.status = result.status || "building";
+    setPublishedLinks(lastPublish);
+
+    pollCount = 0;
     await checkDeployment(false);
-  }catch(error){
-    alert("Publishing failed: "+error.message+"\n\nCheck your repository name, token access and permissions in GitHub settings.");
-  }finally{
-    btn.disabled=false;
+
+  } catch (error) {
+    toast(error.message, true);
+    el("publishHeading").textContent = "Publishing could not start.";
+    el("statusTitle").textContent = "Publishing failed";
+    el("statusMessage").textContent = error.message;
+    displayDeployment("failed", error.message);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Finish & Publish →";
   }
 }
-function setTemporaryPublishMessage(message){
-  const old=document.getElementById("publishWorking");
-  if(old)old.remove();
-  const box=document.createElement("div");
-  box.id="publishWorking";box.className="status wait";box.textContent=message;
-  document.getElementById("workspacePage").appendChild(box);
-}
-async function checkDeployment(manual){
-  if(!githubToken||!githubSettings.username||!githubSettings.repo)return;
-  clearTimeout(deployPollTimer);
-  const refresh=document.getElementById("refreshDeploy");
-  refresh.disabled=true;
-  try{
-    const api=repoApi();
-    let pageInfo=null;
-    try{pageInfo=await apiRequest(api+"/pages");}
-    catch(error){
-      if(error.status===404){
-        pagesReady=false;
-        setDeployUI("failed","GitHub Pages is not enabled","The repository does not currently have a Pages site. Open Pages Settings and choose Deploy from a branch, main and /(root), then Save.");
-        return;
-      }
-      throw error;
+
+async function checkDeployment(manual = false) {
+  if (!currentProject) return;
+
+  clearTimeout(pollTimer);
+
+  try {
+    const result = await api(
+      "/api/publish-status?projectId=" +
+      encodeURIComponent(currentProject.id)
+    );
+
+    lastPublish = { ...(lastPublish || {}), ...result };
+
+    setPublishedLinks({
+      ...lastPublish,
+      status: result.status
+    });
+
+    displayDeployment(result.status, result.message);
+
+    if (result.status === "built") {
+      pollCount = 0;
+      await loadProjects();
+      return;
     }
-    if(pageInfo&&pageInfo.html_url)lastPublishedUrl=pageInfo.html_url;
-    document.getElementById("publishedUrl").textContent=lastPublishedUrl;
-    try{
-      const build=await apiRequest(api+"/pages/builds/latest");
-      const state=String(build.status||"").toLowerCase();
-      if(state==="built"){
-        pagesReady=true;
-        setDeployUI("done","Deployment successful","GitHub Pages reports that the latest build completed successfully. Your website is ready to visit.",100);
-        document.getElementById("manualNotice").textContent="Deployment completed according to GitHub Pages. If the page does not appear immediately, wait a little and refresh the website.";
-        return;
-      }
-      if(state==="errored"){
-        pagesReady=false;
-        const reason=build.error&&build.error.message?build.error.message:"GitHub reported a build error.";
-        setDeployUI("failed","Deployment failed",reason+" Open Actions or Pages settings to investigate.",45);
-        return;
-      }
-      pagesReady=false;
-      setDeployUI("running",state==="queued"?"Deployment queued":"Deployment is building","GitHub Pages reports: "+(state||"waiting")+". NEXUS will check again automatically.",65);
-    }catch(buildError){
-      if(buildError.status===404){
-        pagesReady=false;
-        setDeployUI("running","Waiting for the first deployment","GitHub Pages is enabled, but it has not reported a completed build yet. This can take a few minutes.",55);
-      }else{
-        throw buildError;
-      }
+
+    if (result.status === "errored") {
+      pollCount = 0;
+      return;
     }
-  }catch(error){
-    pagesReady=false;
-    setDeployUI("failed","Could not verify deployment status",error.message+" Check your token's Pages read and Actions read permissions, then open GitHub Actions or Pages Settings.",35);
-  }finally{
-    refresh.disabled=false;
-    if(!pagesReady&&deployPollCount<15){
-      deployPollCount++;
-      deployPollTimer=setTimeout(()=>checkDeployment(false),8000);
-    }else if(!pagesReady){
-      document.getElementById("deployUpdated").textContent="Automatic checks paused. Press Refresh deployment status to check again.";
+
+    if (pollCount < 12) {
+      pollCount++;
+      pollTimer = setTimeout(() => checkDeployment(false), 10000);
+    } else {
+      el("statusChecked").textContent =
+        "Automatic checks paused. Press Check deployment to try again.";
     }
+
+  } catch (error) {
+    displayDeployment("failed", error.message);
+    toast(error.message, true);
   }
 }
-document.getElementById("codeEditor").addEventListener("input",()=>{
-  document.getElementById("saveState").textContent="Unsaved changes";
+
+function backToEditor() {
+  if (currentProject) openEditor();
+}
+
+async function logout() {
+  try {
+    await api("/api/auth/logout", { method: "POST" });
+    currentUser = null;
+    projects = [];
+    currentProject = null;
+    updateAccountUI();
+    renderProjects();
+    showDashboard();
+    toast("You have been signed out.");
+  } catch (error) {
+    toast(error.message, true);
+  }
+}
+
+async function init() {
+  try {
+    const account = await api("/api/auth/me");
+    currentUser = account.user;
+    updateAccountUI();
+    await loadProjects();
+  } catch (error) {
+    currentUser = null;
+    projects = [];
+    updateAccountUI();
+    renderProjects();
+
+    if (error.status !== 401) {
+      toast(error.message, true);
+    }
+  }
+
+  showDashboard();
+}
+
+el("htmlEditor").addEventListener("input", () => {
+  el("saveState").textContent = "Unsaved changes";
 });
-document.getElementById("codeEditor").addEventListener("keydown",e=>{
-  if(e.key==="Tab"){
-    e.preventDefault();
-    const el=e.target,start=el.selectionStart,end=el.selectionEnd;
-    el.value=el.value.substring(0,start)+"  "+el.value.substring(end);
-    el.selectionStart=el.selectionEnd=start+2;
+
+el("htmlEditor").addEventListener("keydown", event => {
+  if (event.key === "Tab") {
+    event.preventDefault();
+    const input = event.target;
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+
+    input.value =
+      input.value.slice(0, start) + "  " + input.value.slice(end);
+
+    input.selectionStart = input.selectionEnd = start + 2;
   }
 });
-loadProjects();
-updateConnectionLabel();
-showDashboard();
+
+init();
 </script>
 </body>
+</html>
