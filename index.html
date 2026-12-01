@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS — Website Studio</title>
+<meta name="theme-color" content="#080914">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#080914;
+  --panel:#111326;
+  --panel2:#171a31;
+  --line:rgba(255,255,255,.09);
+  --muted:#9298b5;
+  --text:#f6f5ff;
+  --purple:#8765ff;
+  --cyan:#37dff5;
+  --pink:#ed65e9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.bg-glow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.bg-glow:before,.bg-glow:after{content:"";position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(130px);opacity:.17}
+.bg-glow:before{background:#663cff;top:-300px;left:-180px}
+.bg-glow:after{background:#00c9e9;right:-250px;bottom:-350px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:700;letter-spacing:2px}
+.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#9366ff,#32d9ee);display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:0 0 28px #7655ff55}
+.gradient-text{background:linear-gradient(100deg,#a88aff,#43ddf2,#f07be9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{border:1px solid var(--line);padding:11px 17px;border-radius:11px;background:#ffffff09;color:white;font-weight:700;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#ffffff16;border-color:#ffffff35}
+.btn.primary{background:linear-gradient(110deg,#7654ed,#4c9ef8);border:0;box-shadow:0 8px 25px #7353ed45}
+.btn.primary:hover{filter:brightness(1.15)}
+.btn.danger{color:#ff8c9a}
+input,textarea,select{background:#0c0e1d;border:1px solid var(--line);border-radius:10px;color:white;padding:12px;width:100%;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#8a6bff;box-shadow:0 0 0 3px #8a6bff20}
+label{display:block;font-size:13px;color:#c8c9dc;margin:13px 0 7px}
+.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:7vw;gap:8vw}
+.auth-copy h1{font:700 clamp(48px,7vw,85px)/1.02 'Space Grotesk';letter-spacing:-4px;margin:28px 0}
+.auth-copy p{font-size:17px;color:var(--muted);max-width:480px;line-height:1.8}
+.auth-card{max-width:430px;width:100%;margin:auto;background:linear-gradient(145deg,#171a32ed,#101223ed);border:1px solid var(--line);padding:35px;border-radius:23px;box-shadow:0 30px 100px #0008}
+.auth-card h2{font:700 28px 'Space Grotesk';margin:0 0 8px}
+.auth-card .btn{width:100%;margin-top:20px}
+.switch{text-align:center;margin-top:20px;color:var(--muted);font-size:13px}
+.switch a{color:#a995ff;cursor:pointer}
+.error{color:#ff899b;font-size:12px;margin-top:10px}
+.topbar{height:72px;position:sticky;top:0;z-index:10;background:#090a17eF;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw}
+.user-pill{border:1px solid var(--line);border-radius:30px;padding:8px 13px;color:#d8d8eb;font-size:13px}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 72px)}
+.sidebar{padding:25px 15px;border-right:1px solid var(--line);background:#0c0e1a}
+.nav-label{font-size:10px;letter-spacing:2px;color:#6d7391;padding:12px}
+.nav-item{width:100%;padding:12px;border:0;background:transparent;color:#9da3bf;text-align:left;border-radius:10px;margin:3px 0;font-size:13px;display:flex;gap:12px;align-items:center}
+.nav-item:hover,.nav-item.active{background:linear-gradient(100deg,#7959ed28,#39d8ef10);color:white}
+.nav-item.active{border:1px solid #8d70ff33}
+.main{padding:38px 4vw;max-width:1600px;width:100%;margin:auto}
+.eyebrow{color:#9d8bff;text-transform:uppercase;letter-spacing:2.5px;font-size:10px;font-weight:800}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+.page-heading{font-size:34px;letter-spacing:-1px;margin:8px 0}
+.hero-panel{position:relative;overflow:hidden;border:1px solid #8e78ff30;border-radius:22px;padding:38px;background:linear-gradient(115deg,#241a4b,#151a3b 55%,#102b3b);margin:25px 0}
+.hero-panel:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff18;border-radius:50%;right:7%;top:-60px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}
+.hero-panel h2{font-size:clamp(26px,4vw,42px);max-width:570px;margin:13px 0}
+.hero-panel p{color:#c3c3de;max-width:520px;line-height:1.7}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:35px 0 17px}
+.section-head h2{font-size:20px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{border:1px solid var(--line);background:linear-gradient(145deg,#17192e,#101222);border-radius:17px;padding:20px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#8a70ff66;box-shadow:0 15px 40px #0004}
+.template-art{height:130px;border-radius:12px;margin-bottom:17px;display:grid;place-items:center;font-size:36px;overflow:hidden;position:relative}
+.template-art:after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#ffffff15,transparent)}
+.card h3{margin:0 0 7px;font-size:17px}
+.card p{font-size:12px;line-height:1.6;color:var(--muted)}
+.card .btn{margin-top:10px}
+.stat{font:700 29px 'Space Grotesk';margin:12px 0 4px}
+.editor-layout{display:grid;grid-template-columns:220px minmax(0,1fr) 270px;gap:15px;align-items:start}
+.editor-panel{background:#111326;border:1px solid var(--line);border-radius:15px;padding:16px}
+.editor-panel h3{font-size:14px;margin:0 0 15px}
+.editor-stage{background:#0d0f1d;border:1px solid var(--line);border-radius:15px;padding:12px;min-width:0}
+.stage-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 3px 12px;flex-wrap:wrap}
+.stage-toolbar .btn{padding:8px 10px;font-size:11px}
+#siteFrame{width:100%;height:680px;border:0;border-radius:8px;background:white}
+#codeArea{width:100%;height:680px;resize:vertical;font:12px/1.6 monospace;tab-size:2}
+.section-choice{padding:10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;font-size:12px;cursor:pointer;color:#c6c7dc}
+.section-choice.selected{border-color:#8b70ff;background:#8060ff18;color:white}
+.editor-panel .btn{width:100%;margin:5px 0;font-size:12px}
+.field{margin-bottom:14px}
+.field label{margin-top:0}
+.empty{padding:50px 20px;text-align:center;border:1px dashed #55557466;border-radius:16px;color:var(--muted)}
+.toast{position:fixed;bottom:25px;right:25px;background:#20233d;border:1px solid #8170ff66;padding:14px 19px;border-radius:12px;box-shadow:0 10px 40px #0008;z-index:100}
+.footer-note{color:#656b88;font-size:11px;margin-top:35px}
+@media(max-width:950px){.editor-layout{grid-template-columns:1fr}.editor-panel{display:block}.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.nav-label{display:none}.nav-item{white-space:nowrap;width:auto}.auth{grid-template-columns:1fr;padding:35px 20px;gap:25px}.auth-copy{text-align:center}.auth-copy p{margin:auto}.auth-copy h1{font-size:54px}.auth-card{max-width:500px}.main{padding:25px 18px}}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<!-- AUTHENTICATION -->
+<section id="authScreen" class="auth">
+  <div class="auth-copy">
+    <div class="brand"><div class="logo">N</div>NEXUS</div>
+    <div class="eyebrow" style="margin-top:65px">YOUR CREATIVE UNIVERSE</div>
+    <h1>Build beyond<br>the <span class="gradient-text">ordinary.</span></h1>
+    <p>Your ideas deserve a bigger stage. Design, build, customise and launch extraordinary websites from one creative workspace.</p>
+    <p class="small">One studio. Endless possibilities.</p>
+  </div>
+  <div class="auth-card">
+    <div class="brand" style="font-size:17px"><div class="logo" style="width:30px;height:30px">N</div>NEXUS STUDIO</div>
+    <h2 id="authTitle" style="margin-top:28px">Welcome back.</h2>
+    <p class="muted small" id="authSubtitle">Sign in to enter your workspace.</p>
+    <form id="authForm">
+      <div id="usernameWrap" class="hidden">
+        <label for="username">Username</label>
+        <input id="username" autocomplete="username" placeholder="Choose a username" minlength="3" maxlength="24">
+      </div>
+      <label for="email">Email address</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Your password" minlength="8" required>
+      <div id="authError" class="error"></div>
+      <button class="btn primary" type="submit" id="authSubmit">Enter NEXUS →</button>
+    </form>
+    <div class="switch"><span id="switchText">New to NEXUS?</span> <a id="switchAuth">Create an account</a></div>
+    <p class="muted small" style="line-height:1.6;margin-top:25px">Your account and projects are stored locally in this browser. This is not cloud authentication or cross-device syncing. Don't reuse an important password.</p>
+  </div>
+</section>
+
+<!-- APPLICATION -->
+<section id="appScreen" class="hidden">
+  <header class="topbar">
+    <div class="brand"><div class="logo">N</div>NEXUS</div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="user-pill" id="userLabel">Workspace</span>
+      <button class="btn" onclick="logout()">Log out</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="width:100%">
+        <div class="nav-label">WORKSPACE</div>
+        <button class="nav-item active" data-page="home" onclick="navigate('home')">⌂ &nbsp; Overview</button>
+        <button class="nav-item" data-page="projects" onclick="navigate('projects')">▤ &nbsp; My websites</button>
+        <button class="nav-item" data-page="create" onclick="navigate('create')">✦ &nbsp; Create website</button>
+        <div class="nav-label">STUDIO</div>
+        <button class="nav-item" data-page="templates" onclick="navigate('templates')">▧ &nbsp; Templates</button>
+        <button class="nav-item" data-page="editor" onclick="navigate('editor')">◈ &nbsp; Website editor</button>
+        <button class="nav-item" data-page="publish" onclick="navigate('publish')">↗ &nbsp; Publish & export</button>
+        <div class="nav-label">ACCOUNT</div>
+        <button class="nav-item" data-page="settings" onclick="navigate('settings')">⚙ &nbsp; Settings</button>
+      </div>
+    </aside>
+    <main class="main" id="mainContent"></main>
+  </div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const DB_KEY='nexus_accounts_v1';
+let currentUser=null;
+let currentProject=null;
+let currentPage='home';
+let selectedSection=0;
+let customCode=false;
+let isSignup=false;
+let draft=null;
+
+function accounts(){try{return JSON.parse(localStorage.getItem(DB_KEY)||'{}')}catch{return {}}}
+function saveAccounts(data){localStorage.setItem(DB_KEY,JSON.stringify(data))}
+function userData(){return accounts()[currentUser]}
+
+function toast(message){
+  const el=document.getElementById('toast');
+  el.textContent=message;el.classList.remove('hidden');
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>el.classList.add('hidden'),2600);
+}
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeColor(c){return /^#[0-9a-f]{6}$/i.test(c||'')?c:'#7457ec'}
+
+function switchAuth(){
+  isSignup=!isSignup;
+  document.getElementById('authTitle').textContent=isSignup?'Create your universe.':'Welcome back.';
+  document.getElementById('authSubtitle').textContent=isSignup?'Set up your NEXUS workspace.':'Sign in to enter your workspace.';
+  document.getElementById('usernameWrap').classList.toggle('hidden',!isSignup);
+  document.getElementById('username').required=isSignup;
+  document.getElementById('authSubmit').textContent=isSignup?'Create my account →':'Enter NEXUS →';
+  document.getElementById('switchText').textContent=isSignup?'Already have an account?':'New to NEXUS?';
+  document.getElementById('switchAuth').textContent=isSignup?'Sign in':'Create an account';
+  document.getElementById('password').autocomplete=isSignup?'new-password':'current-password';
+  document.getElementById('authError').textContent='';
+}
+document.getElementById('switchAuth').onclick=switchAuth;
+
+async function passwordHash(password,salt){
+  const enc=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:120000,hash:'SHA-256'},key,256);
+  return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+document.getElementById('authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=document.getElementById('email').value.trim().toLowerCase();
+  const password=document.getElementById('password').value;
+  const username=document.getElementById('username').value.trim();
+  const error=document.getElementById('authError');
+  error.textContent='';
+  if(!crypto.subtle){error.textContent='Secure browser cryptography is unavailable. Open this site through HTTPS or localhost.';return}
+  const db=accounts();
+  if(isSignup){
+    if(username.length<3){error.textContent='Username must have at least 3 characters.';return}
+    if(db[email]){error.textContent='An account with this email already exists.';return}
+    const salt=crypto.randomUUID();
+    const hash=await passwordHash(password,salt);
+    db[email]={username,salt,hash,projects:[],created:new Date().toISOString()};
+    saveAccounts(db);
+  }else{
+    const account=db[email];
+    if(!account){error.textContent='Account not found. Create an account first.';return}
+    const hash=await passwordHash(password,account.salt);
+    if(hash!==account.hash){error.textContent='Incorrect email or password.';return}
+  }
+  currentUser=email;
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('appScreen').classList.remove('hidden');
+  document.getElementById('userLabel').textContent=db[email].username;
+  navigate('home');
+});
+
+function logout(){
+  currentUser=null;currentProject=null;
+  document.getElementById('appScreen').classList.add('hidden');
+  document.getElementById('authScreen').classList.remove('hidden');
+  document.getElementById('authForm').reset();
+  if(isSignup)switchAuth();
+}
+
+function saveData(){
+  if(!currentUser)return;
+  const db=accounts();
+  db[currentUser]=userData();
+  saveAccounts(db);
+}
+function projectList(){return userData().projects||[]}
+function saveProject(){
+  if(!currentProject)return;
+  currentProject.updated=new Date().toISOString();
+  const projects=projectList();
+  const index=projects.findIndex(p=>p.id===currentProject.id);
+  if(index<0)projects.unshift(currentProject);else projects[index]=currentProject;
+  saveData();
+}
+function newProject(name,template){
+  currentProject={
+    id:crypto.randomUUID(),
+    name:name||'My new website',
+    template:template||'blank',
+    created:new Date().toISOString(),
+    updated:new Date().toISOString(),
+    sections:makeSections(template||'blank')
+  };
+  customCode=false;
+  saveProject();
+  navigate('editor');
+}
+
+function makeSections(template){
+  const sets={
+    business:[
+      {type:'nav',title:'ATELIER',text:'Home     About     Services     Contact'},
+      {type:'hero',title:'Ideas become extraordinary.',text:'We build thoughtful experiences for ambitious brands. Discover what is possible when creativity meets purpose.',button:'Discover more',color:'#7457ec'},
+      {type:'cards',title:'What we do',text:'Strategy · Design · Innovation'},
+      {type:'footer',title:'Let’s create something meaningful.',text:'© 2026 Atelier Studio'}
+    ],
+    portfolio:[
+      {type:'nav',title:'YOUR NAME',text:'Work     About     Contact'},
+      {type:'hero',title:'Designer. Creator. Dreamer.',text:'A collection of ideas, experiments and work made with curiosity.',button:'Explore my work',color:'#182d54'},
+      {type:'cards',title:'Selected projects',text:'Creative direction · Digital design · Visual stories'},
+      {type:'footer',title:'Have a project in mind?',text:'© 2026 Portfolio'}
+    ],
+    event:[
+      {type:'nav',title:'THE SUMMIT',text:'Experience     Schedule     Tickets'},
+      {type:'hero',title:'A new world of possibilities.',text:'Join a gathering of creative minds, bold ideas and future possibilities.',button:'Explore the event',color:'#632e82'},
+      {type:'cards',title:'The experience',text:'Ideas · People · Inspiration'},
+      {type:'footer',title:'See you there.',text:'© 2026 The Summit'}
+    ],
+    store:[
+      {type:'nav',title:'FORM & FOUND',text:'Shop     Collections     About'},
+      {type:'hero',title:'Everyday, reimagined.',text:'Discover carefully selected essentials with thoughtful design and timeless character.',button:'Explore collection',color:'#246a65'},
+      {type:'cards',title:'Discover the collection',text:'New arrivals · Best sellers · Essentials'},
+      {type:'footer',title:'Made for everyday life.',text:'© 2026 Form & Found'}
+    ],
+    blank:[
+      {type:'nav',title:'MY WEBSITE',text:'Home     About     Contact'},
+      {type:'hero',title:'Your next big idea starts here.',text:'This is your blank canvas. Make it yours.',button:'Get started',color:'#7457ec'},
+      {type:'cards',title:'Your story begins here',text:'Add your ideas, services and creations.'},
+      {type:'footer',title:'Thanks for visiting.',text:'© 2026 My Website'}
+    ]
+  };
+  return JSON.parse(JSON.stringify(sets[template]||sets.blank));
+}
+
+function navigate(page){
+  currentPage=page;
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  const main=document.getElementById('mainContent');
+  if(page==='home')main.innerHTML=homePage();
+  if(page==='projects')main.innerHTML=projectsPage();
+  if(page==='create')main.innerHTML=createPage();
+  if(page==='templates')main.innerHTML=templatesPage();
+  if(page==='editor')main.innerHTML=editorPage();
+  if(page==='publish')main.innerHTML=publishPage();
+  if(page==='settings')main.innerHTML=settingsPage();
+  if(page==='editor')refreshEditor();
+}
+
+function homePage(){
+  const projects=projectList();
+  return `
+  <div class="eyebrow">YOUR CREATIVE UNIVERSE</div>
+  <h1 class="page-heading">Welcome back, ${escapeHTML(userData().username)}.</h1>
+  <p class="muted">Your next great creation is just around the corner.</p>
+  <div class="hero-panel">
+    <div class="eyebrow">NEXUS WEBSITE STUDIO</div>
+    <h2>Turn your vision into <span class="gradient-text">something real.</span></h2>
+    <p>Design beautiful websites, explore creative possibilities and bring your ideas to life.</p>
+    <button class="btn primary" onclick="navigate('create')">＋ Create a website</button>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="muted small">YOUR WEBSITES</div><div class="stat">${projects.length}</div><div class="muted small">Saved in this browser</div></div>
+    <div class="card"><div class="muted small">TEMPLATES</div><div class="stat">04</div><div class="muted small">Creative starting points</div></div>
+    <div class="card"><div class="muted small">YOUR WORKSPACE</div><div class="stat">01</div><div class="muted small">Personal local workspace</div></div>
+  </div>
+  <div class="section-head"><h2>Recently created</h2><button class="btn" onclick="navigate('projects')">View all →</button></div>
+  ${projects.length?`<div class="grid">${projects.slice(0,3).map(projectCard).join('')}</div>`:`<div class="empty"><div style="font-size:35px">✧</div><h3>Your creative journey starts here</h3><p>Create your first website to see it here.</p><button class="btn primary" onclick="navigate('create')">Create your first website</button></div>`}
+  <div class="footer-note">NEXUS STUDIO · A SPACE FOR YOUR IDEAS</div>`;
+}
+
+function projectCard(p){
+ return `<div class="card"><div class="template-art" style="background:linear-gradient(135deg,#34236c,#17475c)">✧</div><h3>${escapeHTML(p.name)}</h3><p>Updated ${new Date(p.updated||p.created).toLocaleDateString()}</p><button class="btn primary" onclick="openProject('${p.id}')">Open project →</button></div>`;
+}
+function openProject(id){
+ currentProject=projectList().find(p=>p.id===id);
+ if(!currentProject)return;
+ customCode=false;navigate('editor');
+}
+function projectsPage(){
+ const projects=projectList();
+ return `<div class="eyebrow">YOUR WORK</div><h1 class="page-heading">My websites</h1><p class="muted">All your creations, in one place.</p>
+ <div class="section-head"><h2>${projects.length} project${projects.length===1?'':'s'}</h2><button class="btn primary" onclick="navigate('create')">＋ New website</button></div>
+ ${projects.length?`<div class="grid">${projects.map(projectCard).join('')}</div>`:`<div class="empty"><h3>No websites yet</h3><p>Your projects will appear here.</p><button class="btn primary" onclick="navigate('create')">Create a website</button></div>`}`;
+}
+function createPage(){
+ return `<div class="eyebrow">START CREATING</div><h1 class="page-heading">What will you create?</h1><p class="muted">Start with a template, a blank canvas or your own idea.</p>
+ <div class="section-head"><h2>Give your project a name</h2></div>
+ <div style="max-width:550px"><input id="projectName" placeholder="e.g. My amazing website" value="My new website"></div>
+ <div class="section-head"><h2>Choose your starting point</h2></div>
+ <div class="grid">
+ ${templateCard('blank','✧','Blank canvas','Start from scratch. Your imagination sets the limits.')}
+ ${templateCard('business','◈','Business','A polished, professional website for a brand or business.')}
+ ${templateCard('portfolio','▣','Portfolio','Showcase your work, projects and creative identity.')}
+ ${templateCard('event','✦','Event','A bold landing page for a special event or experience.')}
+ ${templateCard('store','◇','Online store','A beautiful storefront concept for your collection.')}
+ </div>
+ <div class="section-head"><h2>Describe your idea</h2></div>
+ <div style="max-width:700px"><textarea id="ideaPrompt" rows="3" placeholder="A futuristic portfolio for a digital artist with a purple and cyan colour scheme..."></textarea><button class="btn primary" style="margin-top:12px" onclick="createFromPrompt()">✦ Create from my idea</button><p class="muted small">The built-in starter assistant uses your description to select and customise a template. It does not call an external AI service.</p></div>`;
+}
+function templateCard(id,icon,title,desc){
+ return `<div class="card"><div class="template-art" style="background:linear-gradient(135deg,#30245f,#174353)">${icon}</div><h3>${title}</h3><p>${desc}</p><button class="btn" onclick="createTemplate('${id}')">Choose template →</button></div>`;
+}
+function templatesPage(){
+ return `<div class="eyebrow">THE COLLECTION</div><h1 class="page-heading">Creative templates</h1><p class="muted">A beautiful starting point for your next project.</p><div class="grid" style="margin-top:28px">
+ ${templateCard('business','◈','Business','Professional and polished.')}
+ ${templateCard('portfolio','▣','Portfolio','Show your best work.')}
+ ${templateCard('event','✦','Event','Make an unforgettable entrance.')}
+ ${templateCard('store','◇','Online store','A modern storefront concept.')}
+ </div>`;
+}
+function createTemplate(template){
+ const name=document.getElementById('projectName')?.value.trim()||'My new website';
+ newProject(name,template);
+}
+function createFromPrompt(){
+ const prompt=document.getElementById('ideaPrompt').value.trim();
+ if(!prompt){toast('Describe your idea first.');return}
+ const lower=prompt.toLowerCase();
+ let template='blank';
+ if(/business|company|agency|service/.test(lower))template='business';
+ else if(/portfolio|artist|designer|photography/.test(lower))template='portfolio';
+ else if(/event|festival|conference|party/.test(lower))template='event';
+ else if(/shop|store|product|collection/.test(lower))template='store';
+ const name=document.getElementById('projectName').value.trim()||'My new website';
+ newProject(name,template);
+ const section=currentProject.sections.find(s=>s.type==='hero');
+ section.text=prompt;
+ saveProject();refreshEditor();toast('Your starter website is ready!');
+}
+
+function sectionHTML(s,i){
+ if(s.type==='nav')return `<nav style="padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#111322;color:white;font-family:Arial"><b>${escapeHTML(s.title)}</b><span>${escapeHTML(s.text)}</span></nav>`;
+ if(s.type==='hero')return `<section style="min-height:440px;padding:90px 9%;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 80% 20%,${safeColor(s.color)},transparent 42%),#111322;color:white;font-family:Arial"><div style="font-size:11px;letter-spacing:3px;color:#b8a7ff">A NEW PERSPECTIVE</div><h1 style="font-size:clamp(38px,6vw,68px);max-width:750px;line-height:1.04;margin:25px 0">${escapeHTML(s.title)}</h1><p style="max-width:570px;line-height:1.8;color:#c6c8da">${escapeHTML(s.text)}</p><a href="#more" style="margin-top:22px;background:white;color:#17152b;padding:14px 23px;border-radius:7px;text-decoration:none;width:max-content;font-weight:bold">${escapeHTML(s.button||'Discover more')}</a></section>`;
+ if(s.type==='cards')return `<section id="more" style="padding:70px 8%;background:#f5f4fb;color:#17152b;font-family:Arial"><h2 style="font-size:35px">${escapeHTML(s.title)}</h2><p style="color:#69697c">${escapeHTML(s.text)}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:30px"><div style="background:white;padding:35px 20px;border-radius:12px">✧<h3>Discover</h3><p>Explore new possibilities.</p></div><div style="background:white;padding:35px 20px;border-radius:12px">◈<h3>Create</h3><p>Make something meaningful.</p></div><div style="background:white;padding:35px 20px;border-radius:12px">✦<h3>Innovate</h3><p>Move your ideas forward.</p></div></div></section>`;
+ return `<footer style="padding:45px 8%;background:#111322;color:white;font-family:Arial"><h2>${escapeHTML(s.title)}</h2><p style="color:#aaa">${escapeHTML(s.text)}</p></footer>`;
+}
+function generatedHTML(){
+ if(!currentProject)return '';
+ return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(currentProject.name)}</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif}a{transition:.2s} </style></head><body>${currentProject.sections.map(sectionHTML).join('\n')}</body></html>`;
+}
+function editorPage(){
+ if(!currentProject)return `<div class="empty"><h3>No project selected</h3><button class="btn primary" onclick="navigate('create')">Create a website</button></div>`;
+ return `<div class="eyebrow">NEXUS STUDIO / EDITOR</div><h1 class="page-heading">${escapeHTML(currentProject.name)}</h1><p class="muted">Make it yours. Every detail matters.</p>
+ <div class="editor-layout" style="margin-top:25px">
+  <div class="editor-panel"><h3>PAGE STRUCTURE</h3><div id="sectionList"></div><button class="btn" onclick="addSection('text')">＋ Add text section</button><button class="btn" onclick="addSection('cards')">＋ Add cards section</button><button class="btn" onclick="moveSection(-1)">↑ Move up</button><button class="btn" onclick="moveSection(1)">↓ Move down</button><button class="btn danger" onclick="deleteSection()">Delete section</button></div>
+  <div class="editor-stage"><div class="stage-toolbar"><b style="font-size:12px">LIVE PREVIEW</b><div><button class="btn" onclick="showVisual()">Visual</button><button class="btn" onclick="showCode()">Code</button><button class="btn" onclick="refreshEditor()">↻</button></div></div><div id="visualPane"><iframe id="siteFrame" title="Website preview" sandbox="allow-same-origin"></iframe></div><div id="codePane" class="hidden"><textarea id="codeArea" spellcheck="false"></textarea><button class="btn primary" onclick="applyCode()">Apply code</button></div></div>
+  <div class="editor-panel"><h3>EDIT SELECTED SECTION</h3><div id="properties"><p class="muted small">Select a section to edit it.</p></div><button class="btn primary" onclick="saveProject();toast('Project saved!')">Save changes</button><button class="btn" onclick="navigate('publish')">Export website →</button></div>
+ </div>`;
+}
+function refreshEditor(){
+ if(!currentProject)return;
+ const list=document.getElementById('sectionList');
+ if(list)list.innerHTML=currentProject.sections.map((s,i)=>`<div class="section-choice ${i===selectedSection?'selected':''}" onclick="selectSection(${i})">${i+1}. ${s.type.toUpperCase()}</div>`).join('');
+ const frame=document.getElementById('siteFrame');
+ if(frame&&!customCode)frame.srcdoc=generatedHTML();
+ renderProperties();
+}
+function selectSection(i){selectedSection=i;refreshEditor()}
+function renderProperties(){
+ const target=document.getElementById('properties');
+ if(!target||!currentProject)return;
+ const s=currentProject.sections[selectedSection];
+ if(!s){target.innerHTML='<p class="muted small">Select a section.</p>';return}
+ target.innerHTML=`
+ <div class="field"><label>Section type</label><input value="${escapeHTML(s.type)}" disabled></div>
+ <div class="field"><label>Heading / brand</label><input id="editTitle" value="${escapeHTML(s.title)}"></div>
+ <div class="field"><label>Description / navigation</label><textarea id="editText" rows="5">${escapeHTML(s.text)}</textarea></div>
+ ${s.type==='hero'?`<div class="field"><label>Button label</label><input id="editButton" value="${escapeHTML(s.button||'')}"></div><div class="field"><label>Background colour</label><input id="editColor" type="color" value="${safeColor(s.color)}"></div>`:''}
+ <button class="btn" onclick="updateSection()">Update section</button>`;
+}
+function updateSection(){
+ const s=currentProject.sections[selectedSection];if(!s)return;
+ s.title=document.getElementById('editTitle').value;
+ s.text=document.getElementById('editText').value;
+ if(s.type==='hero'){
+  s.button=document.getElementById('editButton').value;
+  s.color=document.getElementById('editColor').value;
+ }
+ customCode=false;saveProject();refreshEditor();toast('Section updated!');
+}
+function addSection(type){
+ currentProject.sections.splice(currentProject.sections.length-1,0,{type,title:type==='cards'?'New section':'Your new heading',text:'Add your content here.'});
+ selectedSection=currentProject.sections.length-2;customCode=false;saveProject();refreshEditor();
+}
+function deleteSection(){
+ if(!currentProject||currentProject.sections.length<=1){toast('Keep at least one section.');return}
+ currentProject.sections.splice(selectedSection,1);selectedSection=Math.max(0,selectedSection-1);customCode=false;saveProject();refreshEditor();
+}
+function moveSection(direction){
+ const to=selectedSection+direction;
+ if(!currentProject||to<0||to>=currentProject.sections.length)return;
+ const a=currentProject.sections;
+ [a[selectedSection],a[to]]=[a[to],a[selectedSection]];
+ selectedSection=to;customCode=false;saveProject();refreshEditor();
+}
+function showVisual(){
+ document.getElementById('visualPane').classList.remove('hidden');
+ document.getElementById('codePane').classList.add('hidden');
+ customCode=false;refreshEditor();
+}
+function showCode(){
+ document.getElementById('visualPane').classList.add('hidden');
+ document.getElementById('codePane').classList.remove('hidden');
+ document.getElementById('codeArea').value=generatedHTML();
+}
+function applyCode(){
+ const code=document.getElementById('codeArea').value;
+ if(!/<!doctype html|<html/i.test(code)){toast('Please enter a complete HTML document.');return}
+ currentProject.customCode=code;customCode=true;saveProject();
+ const frame=document.getElementById('siteFrame');
+ frame.srcdoc=code;
+ document.getElementById('codePane').classList.add('hidden');
+ document.getElementById('visualPane').classList.remove('hidden');
+ toast('Custom HTML applied and saved.');
+}
+function publishPage(){
+ if(!currentProject)return `<div class="eyebrow">GO LIVE</div><h1 class="page-heading">Publish your creation.</h1><p class="muted">Choose a project first.</p><button class="btn primary" onclick="navigate('projects')">My websites</button>`;
+ return `<div class="eyebrow">YOUR NEXT STEP</div><h1 class="page-heading">Publish your creation.</h1><p class="muted">Export your finished website and publish it using free GitHub Pages hosting.</p>
+ <div class="hero-panel"><div class="eyebrow">READY TO EXPORT</div><h2>${escapeHTML(currentProject.name)}</h2><p>Your website is ready to download as an HTML file.</p><button class="btn primary" onclick="exportWebsite()">↓ Export index.html</button></div>
+ <div class="card"><h2>Publish with GitHub Pages</h2><p class="muted">1. Export your website as index.html.<br>2. Create a public GitHub repository.<br>3. Upload index.html to the repository root.<br>4. Open Settings → Pages.<br>5. Choose Deploy from a branch, select main and /(root), then save.<br>6. Your website will be available at your GitHub Pages address once deployment finishes.</p><a href="https://pages.github.com/" target="_blank" rel="noopener" style="color:#a994ff">Learn about GitHub Pages ↗</a></div>
+ <p class="muted small">GitHub Pages is free for eligible public repositories. Usage limits and GitHub terms apply.</p>`;
+}
+function exportWebsite(){
+ if(!currentProject)return;
+ const html=currentProject.customCode||generatedHTML();
+ const blob=new Blob([html],{type:'text/html'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='index.html';a.click();
+ URL.revokeObjectURL(url);toast('Website export started!');
+}
+function settingsPage(){
+ return `<div class="eyebrow">PERSONALISE</div><h1 class="page-heading">Your settings</h1><p class="muted">Your NEXUS workspace.</p><div class="card" style="max-width:600px;margin-top:25px"><h3>Account</h3><label>Email</label><input value="${escapeHTML(currentUser)}" disabled><label>Username</label><input value="${escapeHTML(userData().username)}" disabled><p class="muted small">This account is stored only in this browser. Clearing browser data may erase your account and projects.</p><button class="btn danger" onclick="logout()">Log out</button></div>
+ <div class="card" style="max-width:600px;margin-top:18px"><h3>Storage</h3><p class="muted small">Your saved projects are stored in this browser using local storage. Export your websites regularly as backups.</p></div>`;
+}
+</script>
+</body>
+</html>
