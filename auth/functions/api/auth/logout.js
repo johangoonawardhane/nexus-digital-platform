@@ -3,7 +3,7 @@ async function sha256(value) {
   const hash = await crypto.subtle.digest("SHA-256", data);
 
   return Array.from(new Uint8Array(hash), byte =>
-    byte.toString(2).padStart(2, "0")
+    byte.toString(16).padStart(2, "0")
   ).join("");
 }
 
@@ -20,7 +20,6 @@ function getCookie(request, name) {
 
 export async function onRequestPost({ request, env }) {
   try {
-    // Reject requests originating from another website.
     const origin = request.headers.get("Origin");
     const requestOrigin = new URL(request.url).origin;
 
